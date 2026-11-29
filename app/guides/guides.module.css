@@ -258,6 +258,141 @@
 .guideCard:hover { transform: none; }
 .guideVisual { height: auto; aspect-ratio: 1.6; }
 .cardBody { padding: 24px 0; }
+
+/* ── BUYER RESOURCES ─────────────────────────────────────── */
+.resourceSection {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(187, 181, 101, 0.08), transparent 38%),
+    var(--surface-1);
+  border-top: 1px solid var(--line);
+}
+
+.resourceHeader {
+  max-width: 700px;
+  margin-bottom: 2.25rem;
+}
+
+.resourceEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.8rem;
+  color: var(--sand);
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.resourceEyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 2px;
+  background: var(--sand);
+}
+
+.resourceTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.resourceIntro {
+  max-width: 600px;
+  margin: 0.8rem 0 0;
+  color: var(--gray-400);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.resourceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resourceGrid li {
+  min-width: 0;
+}
+
+.resourceCard {
+  min-height: 178px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.35rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(18, 17, 61, 0.96), rgba(12, 11, 46, 0.94));
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: border-color var(--transition-base), background-color var(--transition-base), transform var(--transition-base);
+}
+
+.resourceCard:hover {
+  border-color: rgba(187, 181, 101, 0.62);
+  transform: translateY(-3px);
+}
+
+.resourceCard:focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 3px;
+}
+
+.resourceType {
+  margin-bottom: 0.85rem;
+  color: var(--sand);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.resourceLinkTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.resourceAction {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  color: var(--gray-400);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color var(--transition-base);
+}
+
+.resourceCard:hover .resourceAction {
+  color: var(--text-primary);
+}
+
+@media (max-width: 1023px) {
+  .resourceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .resourceHeader {
+    margin-bottom: 1.5rem;
+  }
+
+  .resourceGrid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .resourceCard {
+    min-height: 148px;
+    padding: 1.15rem;
+  }
+}
 .categoryBadge { background: transparent; border: 0; padding: 0; text-transform: none; }
 .cardTitle { font-family: var(--font-editorial); font-weight: 400; font-size: 1.8rem; }
 .guideCard:hover .guideImage { transform: scale(1.025); }
