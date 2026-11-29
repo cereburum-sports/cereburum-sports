@@ -4,6 +4,8 @@ import styles from './RelatedCards.module.css';
 
 /**
  * @param {{
+ *   id?: string,
+ *   variant?: 'project',
  *   label?: string,
  *   title: string,
  *   viewAllHref?: string,
@@ -21,6 +23,8 @@ import styles from './RelatedCards.module.css';
  * }} props
  */
 export default function RelatedCards({
+  id,
+  variant,
   label,
   title,
   viewAllHref,
@@ -30,8 +34,14 @@ export default function RelatedCards({
 }) {
   if (!items?.length) return null;
 
+  const projectVariant = variant === 'project';
+
   return (
-    <section className={styles.relatedSection} aria-label={ariaLabel || title}>
+    <section
+      id={id}
+      className={projectVariant ? `${styles.relatedSection} ${styles.projectVariant}` : styles.relatedSection}
+      aria-label={ariaLabel || title}
+    >
       <div className="container">
         <div className={`${styles.relatedHeader} reveal`}>
           <div>
@@ -40,7 +50,7 @@ export default function RelatedCards({
           </div>
           {viewAllHref ? (
             <Link href={viewAllHref} className={styles.relatedLink}>
-              {viewAllLabel || 'View all'} →
+              {viewAllLabel || 'View all'}{projectVariant ? null : ' →'}
             </Link>
           ) : null}
         </div>
@@ -55,7 +65,9 @@ export default function RelatedCards({
                     alt={item.imageAlt || item.name}
                     fill
                     className={styles.relatedImage}
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes={projectVariant
+                      ? '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1359px) 33vw, 405px'
+                      : '(max-width: 768px) 100vw, 33vw'}
                   />
                 ) : null}
               </div>

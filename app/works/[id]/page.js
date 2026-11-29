@@ -204,19 +204,41 @@ export default async function ProjectPage({ params }) {
         <div className="container">
           <h2 className="heading-md" style={{ color: 'var(--text-primary)' }}>Project Gallery</h2>
           <ClientGallery media={project.media} projectTitle={project.title} />
-          <div className={styles.projectEnquiry}><div><h2>Planning a ground of your own?</h2><p>Tell us about your space and installation requirements.</p></div><Link href="/contact?service=installation#email-form-heading" className="btn btn-primary">Discuss your installation</Link></div>
-          <div className={styles.projectEnquiry}>
-            <div>
-              <h2>Planning a similar ground in {city}?</h2>
-              <p>We manufacture in Sialkot and install where it is practical. The material and size on this page are the ones already published for this project.</p>
-              <ul>
+          <section className={styles.planningPanel} aria-labelledby="ground-planning-heading">
+            <div className={styles.planningCopy}>
+              <h2 id="ground-planning-heading">Planning a ground of your own?</h2>
+              <p>Tell us about your space and installation requirements.</p>
+              <Link href="/contact?service=installation#email-form-heading" className="btn btn-primary">
+                Discuss your installation
+              </Link>
+            </div>
+            <Image
+              src="/images/project_hero/ground-planning.webp"
+              alt="Cricket ground planning diagram showing the practice strip, net enclosure, entrance and measurement guides"
+              width={1536}
+              height={1024}
+              sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 767px) calc(100vw - 56px), (max-width: 1360px) 54vw, 680px"
+              quality={90}
+              className={styles.planningImage}
+            />
+          </section>
+          <section className={styles.projectEnquiry} aria-labelledby="similar-ground-heading">
+            <div className={styles.enquiryCopy}>
+              <h2 id="similar-ground-heading">Planning a similar ground in {city}?</h2>
+              <p>We manufacture sports nets in Sialkot and install where site conditions allow. Use this project’s dimensions and netting as a starting point for your ground.</p>
+              <Link href="/contact?service=installation#email-form-heading" className="btn btn-outline">
+                Discuss this ground
+              </Link>
+            </div>
+            <div className={styles.enquiryResources}>
+              <h3>Installation resources</h3>
+              <ul role="list">
                 {planningLinks.map((link) => (
                   <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
                 ))}
               </ul>
             </div>
-            <Link href="/contact?service=installation#email-form-heading" className="btn btn-primary">Discuss this ground</Link>
-          </div>
+          </section>
         </div>
       </section>
 
@@ -244,19 +266,21 @@ export default async function ProjectPage({ params }) {
       ) : null}
 
       <RelatedCards
+        id="related-projects"
+        variant="project"
         label={relatedIsMixed ? 'More projects' : `More in ${project.category}`}
         title={relatedIsMixed ? 'Related Installations' : 'Similar Projects'}
         viewAllHref={relatedIsMixed ? '/works' : categoryHref}
-        viewAllLabel={relatedIsMixed ? 'View all projects' : `View all ${project.category}`}
+        viewAllLabel={relatedIsMixed ? 'View all projects' : `Browse ${project.category.toLowerCase()} projects`}
         ariaLabel="Related projects"
         items={related.map((item) => ({
           id: item.id,
           href: `/works/${item.id}`,
           image: item.coverImage,
           imageAlt: item.coverImageAlt || item.title,
-          eyebrow: item.category || item.location,
+          eyebrow: relatedIsMixed ? [item.category, item.year].filter(Boolean).join(' · ') : item.year,
           name: item.title,
-          cta: 'View project →',
+          cta: 'View project',
         }))}
       />
     </>
