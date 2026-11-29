@@ -8,6 +8,8 @@ import RelatedCards from '@/components/RelatedCards';
 import styles from './project.module.css';
 import ClientGallery from './ClientGallery';
 import { locationForCity } from '@/data/locations';
+import { getProductById } from '@/data/products';
+import { projectUsesProduct } from '@/lib/productCopy';
 
 export async function generateStaticParams() {
   return projects.map((project) => ({
@@ -101,25 +103,18 @@ export default async function ProjectPage({ params }) {
   const { items: related, mixed: relatedIsMixed } = getRelatedProjects(project);
   const city = (project.location || 'Pakistan').split(',')[0].trim();
   const cityPage = locationForCity(city);
-  const projectText = `${project.desc || ''} ${(project.highlights || []).join(' ')}`;
-  const gradeLinks = [
-    ['Parachute 72', '/products/cricket-net-72'],
-    ['Parachute 66', '/products/cricket-net-66'],
-    ['Parachute 36', '/products/cricket-net-36'],
-    ['Parachute 24', '/products/cricket-net-24'],
-    ['Parachute 12', '/products/cricket-net-12'],
-  ].filter(([name]) => new RegExp(`\\b${name}\\b`).test(projectText));
+  const nettingGrades = ['cricket-net-72', 'cricket-net-66', 'cricket-net-36', 'cricket-net-24', 'cricket-net-12']
+    .map(getProductById)
+    .filter((product) => product && projectUsesProduct(project, product));
   const planningLinks = [
     cityPage ? { href: `/locations/${cityPage.slug}`, label: `Installation in ${cityPage.city}` } : null,
     project.id === 'bloomfield-hall-school-khariyan' ? { href: '/services/school-sports-ground-netting', label: 'School sports ground netting' } : null,
     { href: '/services/cricket-net-installation-pakistan', label: 'Cricket net installation' },
-    ...gradeLinks.map(([label, href]) => ({ href, label })),
   ].filter(Boolean);
   const projectDetails = [
     ['Client type', project.clientType],
     ['Challenge', project.challenge],
     ['Solution', project.solution],
-    ['Net specification', project.netSpec],
     ['Frame', project.frame],
     ['Timeline', project.timeline],
   ].filter(([, value]) => typeof value === 'string' && value.trim());
@@ -206,19 +201,83 @@ export default async function ProjectPage({ params }) {
         <div className="container">
           <h2 className="heading-md" style={{ color: 'var(--text-primary)' }}>Project Gallery</h2>
           <ClientGallery media={project.media} projectTitle={project.title} />
-          <div className={styles.projectEnquiry}><div><h2>Planning a ground of your own?</h2><p>Tell us about your space and installation requirements.</p></div><Link href="/contact?service=installation#email-form-heading" className="btn btn-primary">Discuss your installation</Link></div>
-          <div className={styles.projectEnquiry}>
+          <section className={styles.nettingPanel} aria-labelledby="netting-used-heading">
             <div>
-              <h2>Planning a similar ground in {city}?</h2>
-              <p>We manufacture in Sialkot and install where it is practical. The material and size on this page are the ones already published for this project.</p>
-              <ul>
+              <h2 id="netting-used-heading">Netting used</h2>
+              {project.netSpec && !project.nettingUses && !nettingGrades.some((grade) => grade.title === project.netSpec) ? (
+                <p>{project.netSpec}</p>
+              ) : null}
+              {!nettingGrades.length && !project.netSpec ? <p>The netting grade is unspecified for this project.</p> : null}
+            </div>
+            {nettingGrades.length ? (
+              <ul role="list" className={styles.nettingLinks}>
+                {nettingGrades.map((grade) => {
+                  const use = project.nettingUses?.[grade.id];
+                  const specs = grade.specs.filter(({ label }) => label === 'Mesh Size' || label === 'Gauge');
+                  return (
+                    <li key={grade.id}>
+                      <Link href={`/products/${grade.id}`} className={styles.nettingCard}>
+                        {grade.image ? (
+                          <div className={styles.nettingVisual}>
+                            <Image src={grade.image} alt="" fill sizes="(max-width: 599px) 360px, 420px" />
+                          </div>
+                        ) : null}
+                        <div className={styles.nettingCardBody}>
+                          {use ? <span className={styles.nettingUse}>{use}</span> : null}
+                          <h3>{grade.title}</h3>
+                          {grade.aliases?.length ? <span className={styles.nettingAlias}>Also known as {grade.aliases.join(', ')}</span> : null}
+                          {specs.length ? (
+                            <dl className={styles.nettingSpecs}>
+                              {specs.map(({ label, value }) => (
+                                <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                              ))}
+                            </dl>
+                          ) : null}
+                        </div>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <Link href="/products" className={styles.nettingLink}>Browse netting grades</Link>
+            )}
+          </section>
+          <section className={styles.planningPanel} aria-labelledby="ground-planning-heading">
+            <div className={styles.planningCopy}>
+              <h2 id="ground-planning-heading">Planning a ground of your own?</h2>
+              <p>Tell us about your space and installation requirements.</p>
+              <Link href="/contact?service=installation#email-form-heading" className="btn btn-primary">
+                Discuss your installation
+              </Link>
+            </div>
+            <Image
+              src="/images/project_hero/ground-planning.webp"
+              alt="Cricket ground planning diagram showing the practice strip, net enclosure, entrance and measurement guides"
+              width={1536}
+              height={1024}
+              sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 767px) calc(100vw - 56px), (max-width: 1360px) 54vw, 680px"
+              quality={90}
+              className={styles.planningImage}
+            />
+          </section>
+          <section className={styles.projectEnquiry} aria-labelledby="similar-ground-heading">
+            <div className={styles.enquiryCopy}>
+              <h2 id="similar-ground-heading">Planning a similar ground in {city}?</h2>
+              <p>We manufacture sports nets in Sialkot and install where site conditions allow. Use this project’s dimensions and netting as a starting point for your ground.</p>
+              <Link href="/contact?service=installation#email-form-heading" className="btn btn-outline">
+                Discuss this ground
+              </Link>
+            </div>
+            <div className={styles.enquiryResources}>
+              <h3>Installation resources</h3>
+              <ul role="list">
                 {planningLinks.map((link) => (
                   <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
                 ))}
               </ul>
             </div>
-            <Link href="/contact?service=installation#email-form-heading" className="btn btn-primary">Discuss this ground</Link>
-          </div>
+          </section>
         </div>
       </section>
 
@@ -246,19 +305,20 @@ export default async function ProjectPage({ params }) {
       ) : null}
 
       <RelatedCards
+        id="related-projects"
         label={relatedIsMixed ? 'More projects' : `More in ${project.category}`}
         title={relatedIsMixed ? 'Related Installations' : 'Similar Projects'}
         viewAllHref={relatedIsMixed ? '/works' : categoryHref}
-        viewAllLabel={relatedIsMixed ? 'View all projects' : `View all ${project.category}`}
+        viewAllLabel={relatedIsMixed ? 'View all projects' : `Browse ${project.category.toLowerCase()} projects`}
         ariaLabel="Related projects"
         items={related.map((item) => ({
           id: item.id,
           href: `/works/${item.id}`,
           image: item.coverImage,
           imageAlt: item.coverImageAlt || item.title,
-          eyebrow: item.category || item.location,
+          eyebrow: relatedIsMixed ? [item.category, item.year].filter(Boolean).join(' · ') : item.year,
           name: item.title,
-          cta: 'View project →',
+          cta: 'View project',
         }))}
       />
     </>

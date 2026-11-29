@@ -266,3 +266,68 @@
 @media(max-width:767px) { .productCard { padding: 0 0 24px; } .specsGrid { grid-template-columns: 1fr 1fr; } .cardHeader { flex-direction: row; flex-wrap: wrap; } }
 
 .productVisual { border-radius:var(--radius-md); overflow:hidden; }
+
+.categoryNotes,.categoryFaq { border-top:1px solid var(--line); }
+.categoryGuide {
+  padding:clamp(24px, 4vw, 56px);
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--surface-1);
+}
+.categoryIntro {
+  max-width:68ch;
+  line-height:1.65;
+}
+.categoryTopic {
+  display:grid;
+  grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);
+  gap:clamp(16px, 4vw, 56px);
+  margin-top:clamp(20px, 3vw, 32px);
+  padding-top:clamp(20px, 3vw, 32px);
+  border-top:1px solid var(--line);
+}
+.categoryTopic h2,.categoryFaq h2 {
+  font-family:var(--font-editorial);
+  font-size:clamp(1.85rem, 3.2vw, 3rem);
+  font-weight:400;
+  line-height:1.1;
+  text-wrap:balance;
+}
+.categoryTopic p { max-width:62ch; color:var(--gray-400); }
+.categoryIntro p + p,.categoryTopic p + p { margin-top:10px; }
+.categoryLinks {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:18px;
+}
+.categoryLinks li { max-width:100%; }
+.categoryLinks a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:8px 14px;
+  border:1px solid color-mix(in srgb, var(--sand) 28%, var(--line));
+  border-radius:var(--radius-lg);
+  color:var(--sand-light);
+  font-size:.875rem;
+  font-weight:600;
+  line-height:1.35;
+}
+.categoryLinks a:hover { background:var(--sand-light); color:var(--ink); }
+.categoryPrices:empty { display:none; }
+.categoryPrices { margin-top:28px; overflow:auto; }
+.categoryPrices table { width:100%; border-collapse:collapse; text-align:left; }
+.categoryPrices caption { text-align:left; color:var(--gray-400); }
+.categoryPrices th,.categoryPrices td { padding:8px 12px; border-bottom:1px solid var(--line); }
+.categoryFaqLayout {
+  display:grid;
+  grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);
+  gap:clamp(16px, 4vw, 56px);
+}
+@media(max-width:767px) {
+  .categoryTopic,.categoryFaqLayout { grid-template-columns:1fr; }
+}
+@media(max-width:599px) {
+  .categoryGuide { padding-inline-end:44px; }
+}

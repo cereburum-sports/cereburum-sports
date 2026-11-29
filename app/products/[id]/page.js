@@ -5,7 +5,8 @@ import { products, getProductById, productPageTitle } from '@/data/products';
 import { catalogPages, getCatalogPage } from '@/data/catalogPages';
 import { categoryPathFor } from '@/lib/productRoutes';
 import { productHeadline, productSections, projectsForProduct } from '@/lib/productCopy';
-import EditorialPage, { editorialMetadata } from '@/components/EditorialPage';
+import { editorialMetadata } from '@/components/EditorialPage';
+import ProductCategoryPage from '../ProductCategoryPage';
 import PriceNote from '@/components/PriceNote';
 import SpecComparison from './SpecComparison';
 import ProductImageGallery from './ProductImageGallery';
@@ -92,19 +93,7 @@ function getRelatedProducts(product, limit = 3) {
 export default async function ProductDetailPage({ params }) {
   const { id } = await params;
   const catalog = getCatalogPage(id);
-  if (catalog) {
-    return (
-      <EditorialPage
-        page={catalog}
-        breadcrumbs={[
-          { name: 'Home', href: '/' },
-          { name: 'Products', href: '/products' },
-          { name: catalog.h1, href: `/products/${catalog.slug}` },
-        ]}
-        catalogProducts={products.filter((item) => item.filterGroup === catalog.filterGroup)}
-      />
-    );
-  }
+  if (catalog) return <ProductCategoryPage category={catalog} />;
   const product = getProductById(id);
 
   if (!product) {
@@ -187,21 +176,20 @@ export default async function ProductDetailPage({ params }) {
                 <p className={styles.desc}>{product.desc}</p>
               </div>
 
-              <div className={styles.specsGrid} role="table" aria-label={`${product.title} specifications`}>
-                {product.specs.map(({ label, value }) => (
-                  <div key={label} className={styles.specItem} role="row">
-                    <span className={styles.specLabel} role="rowheader">
-                      {label}
-                    </span>
-                    <span className={styles.specValue} role="cell">
-                      {value}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <section className={styles.specsPanel} aria-labelledby="product-specifications-heading">
+                <h2 className={styles.sectionTitle} id="product-specifications-heading">Specifications</h2>
+                <div className={styles.specsGrid} role="table" aria-label={`${product.title} specifications`}>
+                  {product.specs.map(({ label, value }) => (
+                    <div key={label} className={styles.specItem} role="row">
+                      <span className={styles.specLabel} role="rowheader">{label}</span>
+                      <span className={styles.specValue} role="cell">{value}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
 
-              <div className={styles.section}>
-                <h2 className={styles.sectionTitle}>Key Features</h2>
+              <section aria-labelledby="product-features-heading">
+                <h2 className={styles.sectionTitle} id="product-features-heading">Key Features</h2>
                 <ul className={styles.featureList} role="list">
                   {product.features.map((feature) => (
                     <li key={feature} className={styles.featureItem}>
@@ -214,48 +202,50 @@ export default async function ProductDetailPage({ params }) {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </section>
 
-              {detailSections.map((section) => (
-                <div key={section.title} className={styles.section}>
-                  <h2 className={styles.sectionTitle}>{section.title}</h2>
-                  <p className={styles.enquiryText}>{section.body}</p>
-                  {section.links?.length ? (
-                    <ul className={styles.featureList}>
-                      {section.links.map((link) => (
-                        <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              ))}
+              <div className={styles.detailPanel}>
+                {detailSections.map((section) => (
+                  <section key={section.title} className={styles.detailSection}>
+                    <h2 className={styles.detailTitle}>{section.title}</h2>
+                    <p className={styles.detailText}>{section.body}</p>
+                    {section.links?.length ? (
+                      <ul className={styles.detailLinks} role="list">
+                        {section.links.map((link) => (
+                          <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </section>
+                ))}
+
+                {product.bestFor ? (
+                  <section className={styles.detailSection}>
+                    <h2 className={styles.detailTitle}>Best for</h2>
+                    <p className={styles.detailText}>{product.bestFor}</p>
+                  </section>
+                ) : null}
+
+                {product.differsFrom ? (
+                  <section className={styles.detailSection}>
+                    <h2 className={styles.detailTitle}>How it differs</h2>
+                    <p className={styles.detailText}>{product.differsFrom}</p>
+                  </section>
+                ) : null}
+              </div>
 
               {product.id === 'cricket-net-24' ? <PriceNote id="parachute24Panel" label="Indicative 100×10 ft Parachute 24 panel, excluding installation" /> : null}
               {product.id === 'cricket-net-36' ? <PriceNote id="parachute36Panel" label="Indicative 100×10 ft Parachute 36 panel, excluding installation" /> : null}
 
               {installedProjects.length ? (
-                <div className={styles.section}>
-                  <h2 className={styles.sectionTitle}>Installed on these projects</h2>
-                  <ul className={styles.featureList}>
+                <section aria-labelledby="product-projects-heading">
+                  <h2 className={styles.sectionTitle} id="product-projects-heading">Installed on these projects</h2>
+                  <ul className={styles.projectLinks} role="list">
                     {installedProjects.map((project) => (
                       <li key={project.id}><Link href={`/works/${project.id}`}>{project.title}</Link></li>
                     ))}
                   </ul>
-                </div>
-              ) : null}
-
-              {product.bestFor ? (
-                <div className={styles.section}>
-                  <h2 className={styles.sectionTitle}>Best for</h2>
-                  <p className={styles.enquiryText}>{product.bestFor}</p>
-                </div>
-              ) : null}
-
-              {product.differsFrom ? (
-                <div className={styles.section}>
-                  <h2 className={styles.sectionTitle}>How it differs</h2>
-                  <p className={styles.enquiryText}>{product.differsFrom}</p>
-                </div>
+                </section>
               ) : null}
 
               <SpecComparison productId={product.id} />

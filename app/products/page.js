@@ -1,14 +1,11 @@
-import ClientProductsPage, { productHeroPhotos } from './ClientProductsPage';
-import { preloadHeroImage } from '@/lib/heroImage';
-import { productFilterGroups, products } from '@/data/products';
+import ClientProductsPage from './ClientProductsPage';
+import ProductCategoryPage from './ProductCategoryPage';
+import { getCatalogPageForGroup } from '@/data/catalogPages';
+import { products } from '@/data/products';
+import { categoryPathFor } from '@/lib/productRoutes';
 import { absoluteUrl, absoluteMediaUrl } from '@/lib/siteUrl';
 import { breadcrumbJsonLd } from '@/components/Breadcrumbs';
-const filterCanonical = {
-  Cricket: '/products/cricket-nets',
-  Football: '/products/football-goal-nets',
-  Badminton: '/products/court-nets',
-  Futsal: '/products/futsal-nets',
-};
+import { editorialMetadata } from '@/components/EditorialPage';
 
 const productsUrl = absoluteUrl('/products');
 const breadcrumbItems = [
@@ -17,21 +14,19 @@ const breadcrumbItems = [
 ];
 
 export async function generateMetadata({ searchParams }) {
-  const params = await searchParams;
-  const activeFilter = resolveFilter(params?.filter);
-  const canonicalPath = filterCanonical[activeFilter] || '/products';
-  const url = absoluteUrl(canonicalPath);
+  const category = categoryFromParams(await searchParams);
+  if (category) return editorialMetadata(category, categoryPathFor(category.filterGroup));
   const description = 'Standard sizes and custom sizes of cricket, football, futsal, badminton and hockey nets, manufactured in Sialkot and installed across Pakistan.';
   return {
   title: 'Sports Nets Catalog & Netting Solutions in Pakistan',
   description,
   alternates: {
-    canonical: url,
+    canonical: productsUrl,
   },
   openGraph: {
     type: 'website',
     locale: 'en_PK',
-    url,
+    url: productsUrl,
     siteName: 'Cereburum Sports',
     title: 'Sports Nets Catalog & Netting Solutions in Pakistan | Cereburum Sports',
     description,
@@ -53,15 +48,14 @@ export async function generateMetadata({ searchParams }) {
   };
 }
 
-function resolveFilter(value) {
-  const filter = Array.isArray(value) ? value[0] : value;
-  return productFilterGroups.includes(filter) ? filter : 'All';
+function categoryFromParams(params) {
+  const filter = params?.filter;
+  return getCatalogPageForGroup(Array.isArray(filter) ? filter[0] : filter);
 }
 
 export default async function ProductsPage({ searchParams }) {
-  preloadHeroImage(productHeroPhotos[0]);
-  const params = await searchParams;
-  const activeFilter = resolveFilter(params?.filter);
+  const category = categoryFromParams(await searchParams);
+  if (category) return <ProductCategoryPage category={category} />;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -104,7 +98,6 @@ export default async function ProductsPage({ searchParams }) {
       <ClientProductsPage
         products={products}
         breadcrumbItems={breadcrumbItems}
-        activeFilter={activeFilter}
       />
     </>
   );

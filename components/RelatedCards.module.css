@@ -1,115 +1,98 @@
 .relatedSection {
-  padding: 3.5rem 0 4.5rem;
   background: var(--surface-0);
-  border-top: 1px solid rgba(187, 181, 101, 0.08);
+  padding-block: clamp(48px, 6vw, 88px);
+  border-top: 1px solid var(--line);
 }
-
 .relatedHeader {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.75rem;
   flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-bottom: clamp(24px, 3vw, 36px);
 }
-
+.relatedHeader :global(.section-label) {
+  margin-bottom: 10px;
+  color: var(--sand-light);
+}
 .relatedTitle {
-  color:var(--text-primary);
-  margin-top: 0.35rem;
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
 }
-
 .relatedLink {
-  color:var(--text-primary);
-  font-size: 0.95rem;
+  font-size: .95rem;
   font-weight: 600;
-  transition: color var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  color: var(--sand-light);
 }
-
-.relatedLink:hover {
-  color:var(--text-primary);
-}
-
+.relatedLink:hover { border-color: var(--sand); }
 .relatedGrid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 26px);
 }
-
-@media (min-width: 768px) {
-  .relatedGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
 .relatedCard {
-  background: var(--gradient-card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
   display: flex;
   flex-direction: column;
-}
-
-.relatedCard:hover {
-  border-color: rgba(187, 181, 101, 0.32);
-  transform: none;
-  box-shadow: none;
-}
-
-.relatedVisual {
-  position: relative;
-  height: 190px;
+  overflow: hidden;
+  transition: border-color var(--transition-base);
+  border: 1px solid var(--line);
+  border-radius: 14px;
   background: var(--surface-1);
 }
-
-.relatedImage {
-  object-fit: cover;
-  transition: transform 0.45s ease;
+.relatedCard:hover,
+.relatedCard:focus-visible {
+  border-color: var(--sand);
 }
-
-.relatedCard:hover .relatedImage {
-  transform: scale(1.05);
+.relatedVisual {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
 }
-
+.relatedImage { object-fit: cover; }
 .relatedBody {
-  padding: 1.1rem 1.2rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  flex: 1;
+  gap: 8px;
+  padding: clamp(16px, 2vw, 24px);
 }
-
 .relatedSubtitle {
-  color:var(--text-primary);
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0;
+  color: var(--gray-400);
+  font-size: .875rem;
+  font-weight: 500;
 }
-
 .relatedName {
-  color:var(--text-primary);
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+  line-height: 1.2;
 }
-
 .relatedCta {
-  margin-top: 0.45rem;
-  color:var(--text-primary);
-  font-size: 0.85rem;
+  font-size: .875rem;
   font-weight: 600;
-  transition: transform var(--transition-base);
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--sand-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-
-.relatedCard:hover .relatedCta {
-  transform: none;
+@media (min-width: 640px) {
+  .relatedGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-/* Ground Builder: remove atmospheric decoration, retain functional imagery. */
-.relatedCard { border:0; border-bottom:1px solid var(--line); border-radius:0; }
-.relatedCard:hover { transform:none; }
-.relatedBody { padding:20px 0; }
-.relatedName { font-family:var(--font-editorial); font-weight:400; font-size:1.4rem; }
-.relatedSubtitle { text-transform:none; }
-
-.relatedVisual { border-radius:var(--radius-md); overflow:hidden; }
+@media (min-width: 1024px) {
+  .relatedGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .relatedImage { transition: transform var(--transition-slow); }
+  .relatedCard:hover .relatedImage { transform: scale(1.04); }
+}

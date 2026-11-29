@@ -71,6 +71,7 @@ const rawProducts = [
   {
     id: 'cricket-net-66',
     title: 'Parachute 66',
+    aliases: ['Parachute 60'],
     subtitle: 'Cricket Netting',
     filterGroup: 'Cricket',
     image: '/images/products/cricket-net-66/cricket-net-66-cover.webp',
@@ -84,7 +85,7 @@ const rawProducts = [
     imageAlt: 'Parachute 66 Boundary Cricket Practice Net - Heavy Duty Parachute Net Mesh Pakistan | Cereburum Sports',
     tag: 'Best Seller',
     tagColor: 'sand',
-    desc: 'The gold-standard Parachute 66 offers ultimate-strength boundary and goal netting with a heavy-duty, weatherproof build designed for professional stadiums and high-intensity match play.',
+    desc: 'The gold-standard Parachute 66 offers ultimate-strength boundary and goal netting with a heavy-duty, weatherproof build designed for professional stadiums and high-intensity match play. This grade is also known as Parachute 60.',
     features: ['Industrial-grade reinforced mesh', 'Maximum impact resistance', 'Weatherproof boundary and goal solutions', 'Bespoke sizing for Olympic-standard pitches'],
     specs: [
       { label: 'Material', value: 'Parachute 66' },
