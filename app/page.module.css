@@ -193,7 +193,7 @@
 @media(max-width:599px) {
   .processSteps { padding-right:44px; }
 }
-.nettingResources { padding-bottom:clamp(48px, 7vw, 96px); }
+.nettingResources { border-top:1px solid var(--line); }
 .resourceIntro { margin-bottom:clamp(24px, 3vw, 40px); }
 .resourceIntro h2 {
   font-family:var(--font-editorial);
