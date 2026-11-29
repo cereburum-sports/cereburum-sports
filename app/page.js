@@ -201,27 +201,27 @@ const schoolNettingPhoto = featured.media.find((item) => item.url.endsWith('/blo
 const nettingResources = [
   {
     id: 'sialkot-maker-heading',
-    title: 'Sports net manufacturers in Sialkot',
-    description: 'Cereburum Sports manufactures, supplies and installs sports nets from Sialkot: cricket practice and arena netting, including roof netting, football and futsal goal nets, badminton and court nets, hockey nets, and custom sizes.',
+    title: 'Sports nets made in Sialkot',
+    description: 'Cereburum Sports manufactures standard and custom-size sports nets in Sialkot and installs them across Pakistan. We make cricket practice, arena and roof nets, football and futsal goal nets, badminton and court nets, and hockey nets.',
     image: { src: '/images/about_hero/about_hero.webp', alt: 'Industrial net-making machine threaded with white yarn' },
-    links: [['/about', 'About the workshop']],
+    links: [['/about', 'Explore the Sialkot workshop']],
   },
   {
     id: 'rooftop-heading',
     title: 'Rooftop cricket practice nets',
-    description: 'Rooftop installations are common. A bamboo frame is the cost-effective option, and an iron frame is the more durable one. Feasibility still depends on the roof layout and access. Published Sialkot rooftops include Gohadpur, Daska Road and an L-shaped house roof.',
+    description: 'Start with your roof layout and access. Bamboo is the lower-cost frame option, while iron is more durable. Compare three Sialkot installations, including Gohadpur, Daska Road and an L-shaped house rooftop.',
     image: { src: rooftopProject.coverImage, alt: 'Floodlit rooftop cricket net enclosure in Gohadpur, Sialkot' },
     links: [
-      ['/guides/rooftop-cricket-practice-net', 'Rooftop guide'],
+      ['/guides/rooftop-cricket-practice-net', 'Rooftop planning guide'],
       ['/works/roof-top-net-sialkot', 'Gohadpur'],
       ['/works/roof-top-net-sialkot-daska-road', 'Daska Road'],
-      ['/works/house-roof-top-net-sialkot', 'House rooftop'],
+      ['/works/house-roof-top-net-sialkot', 'L-shaped house rooftop'],
     ],
   },
   {
     id: 'school-heading',
     title: 'School and academy netting',
-    description: 'Bloomfield Hall School in Kharian has a 40 ft by 40 ft enclosure, 20 ft high, with Parachute 36 sides and a Parachute 24 roof. Share the ground size and the sports students play.',
+    description: 'Start with the ground dimensions and the sports students play. For example, we enclosed a 40 ft by 40 ft space at Bloomfield Hall School in Kharian. The enclosure is 20 ft high, with Parachute 36 side nets and a Parachute 24 roof net.',
     image: { src: schoolNettingPhoto?.url ?? featured.coverImage, alt: 'Netting enclosure at Bloomfield Hall School, Kharian' },
     links: [
       ['/works/bloomfield-hall-school-khariyan', 'Bloomfield Hall School'],
@@ -230,13 +230,13 @@ const nettingResources = [
   },
   {
     id: 'cost-heading',
-    title: 'What our nets cost',
+    title: 'How sports net pricing works',
     // TODO(owner): add 2–3 starting ranges for a 100×10 practice panel, a rooftop cage, and a full arena.
-    description: 'Quotes depend on size, material and structure. Standard sizes and custom sizes are both available. Indicative prices are published only after we add them.',
+    description: 'Net size, material and frame type all affect the quote. If you need installation, access and location matter too. When asking for a price, share the length, width, height and city, and say whether you need the net supplied or installed.',
     image: { src: '/images/product_hero/product_hero_02.webp', alt: 'Close-up of white netting mesh' },
     links: [
-      ['/guides/cricket-net-price-pakistan', 'How cricket net pricing works'],
-      ['/guides/cricket-arena-cost-pakistan', 'Arena cost'],
+      ['/guides/cricket-net-price-pakistan', 'Cricket net pricing in Pakistan'],
+      ['/guides/cricket-arena-cost-pakistan', 'Cricket arena costs'],
     ],
   },
 ];
@@ -346,29 +346,35 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <div className={styles.nettingResources}>
-        <div className={`container ${styles.resourceGrid}`}>
-          {nettingResources.map(({ id, title, description, image, links }) => (
-            <section key={id} className={styles.resourceCard} aria-labelledby={id}>
-              <div className={styles.resourceImage}>
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 767px) calc(100vw - 56px), (max-width: 1360px) 46vw, 620px"
-                />
-              </div>
-              <div className={styles.resourceContent}>
-                <h2 id={id}>{title}</h2>
-                <p>{description}</p>
-                <ul className={styles.resourceLinks} role="list">
-                  {links.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}
-                </ul>
-              </div>
-            </section>
-          ))}
+      <section className={styles.nettingResources} aria-labelledby="netting-resources-heading">
+        <div className="container">
+          <header className={styles.resourceIntro}>
+            <h2 id="netting-resources-heading">Plan your sports netting project</h2>
+            <p>See what we make in Sialkot, compare rooftop and school installations, and find out what affects your quote.</p>
+          </header>
+          <div className={styles.resourceGrid}>
+            {nettingResources.map(({ id, title, description, image, links }) => (
+              <section key={id} className={styles.resourceCard} aria-labelledby={id}>
+                <div className={styles.resourceImage}>
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 767px) calc(100vw - 56px), (max-width: 1360px) 46vw, 620px"
+                  />
+                </div>
+                <div className={styles.resourceContent}>
+                  <h3 id={id}>{title}</h3>
+                  <p>{description}</p>
+                  <ul className={styles.resourceLinks} role="list">
+                    {links.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}
+                  </ul>
+                </div>
+              </section>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
       <section className={`section-pad ${buyer.faq}`} aria-labelledby="home-faq-heading">
         <div className="container">
           <h2 id="home-faq-heading">Questions</h2>
