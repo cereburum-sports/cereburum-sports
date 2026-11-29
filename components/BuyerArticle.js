@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { PriceTable } from '@/components/PriceNote';
+import PageHero from '@/components/PageHero';
 import styles from './buyer.module.css';
 
 export default function BuyerArticle({
@@ -11,20 +12,32 @@ export default function BuyerArticle({
   sections = [],
   faqs = [],
   priceRows = [],
+  heroImage,
   children,
 }) {
   return (
     <article className={styles.page}>
-      <header className={styles.hero}>
-        <div className="container">
-          <Breadcrumbs items={breadcrumbItems} />
-          {kicker ? <p className="section-label">{kicker}</p> : null}
-          <h1 className={styles.title}>{title}</h1>
-          {lede.map((paragraph) => (
-            <p key={paragraph} className={styles.lede}>{paragraph}</p>
-          ))}
-        </div>
-      </header>
+      {heroImage ? (
+        <PageHero
+          title={title}
+          description={lede.join(' ')}
+          image={heroImage.src}
+          imageAlt={heroImage.alt}
+          imagePosition={heroImage.position}
+          breadcrumbItems={breadcrumbItems}
+        />
+      ) : (
+        <header className={styles.hero}>
+          <div className="container">
+            <Breadcrumbs items={breadcrumbItems} />
+            {kicker ? <p className="section-label">{kicker}</p> : null}
+            <h1 className={styles.title}>{title}</h1>
+            {lede.map((paragraph) => (
+              <p key={paragraph} className={styles.lede}>{paragraph}</p>
+            ))}
+          </div>
+        </header>
+      )}
       <div className={`container ${styles.body}`}>
         {sections.map((section) => (
           <section key={section.heading || section.title} className={styles.section}>
@@ -41,7 +54,7 @@ export default function BuyerArticle({
             ) : null}
           </section>
         ))}
-        {priceRows.length ? <div className={styles.tableWrap}><PriceTable rows={priceRows} /></div> : null}
+        <PriceTable rows={priceRows} wrapperClassName={styles.tableWrap} />
         {children}
         {faqs.length ? (
           <section className={styles.faq} aria-labelledby="buyer-faq-heading">
