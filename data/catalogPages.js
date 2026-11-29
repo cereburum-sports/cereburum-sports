@@ -1,13 +1,5 @@
 import { faqsById } from '@/data/buyerFaqs';
 
-const sharedLinks = [
-  { href: '/services/cricket-net-installation-pakistan', label: 'Cricket net installation' },
-  { href: '/guides/cricket-net-price-pakistan', label: 'How pricing works' },
-  { href: '/guides/cricket-net-materials', label: 'Net materials' },
-  { href: '/products/custom', label: 'Custom sizes' },
-  { href: '/contact', label: 'Request a quote' },
-];
-
 export const catalogPages = [
   {
     slug: 'cricket-nets',
@@ -16,7 +8,7 @@ export const catalogPages = [
     h1: 'Cricket nets — practice, arena and rooftop',
     description: 'Cricket practice, arena and rooftop nets manufactured in Sialkot. Standard panels and custom sizes, supplied and installed across Pakistan.',
     lede: [
-      'Cereburum Sports manufactures cricket nets in Sialkot and installs them across Pakistan where it is practical to do so. The catalog below is the published range: standard panel sizes, and custom sizes when the ground needs them.',
+      'Cereburum Sports manufactures cricket nets in Sialkot and installs them across Pakistan where it is practical to do so. Standard panels and custom sizes are available.',
     ],
     sections: [
       {
@@ -31,7 +23,6 @@ export const catalogPages = [
         ],
       },
     ],
-    links: sharedLinks,
     faqs: faqsById('manufacture', 'cost', 'material'),
     priceRows: [
       { id: 'practicePanel', label: '100×10 practice panel' },
@@ -46,7 +37,7 @@ export const catalogPages = [
     h1: 'Football goal nets manufactured in Sialkot',
     description: 'Football goal nets manufactured in Sialkot. Nylon, parachute and polypropylene grades, standard goals and custom sizes, supplied across Pakistan.',
     lede: [
-      'Cereburum Sports manufactures football goal nets in Sialkot. The grades below are the ones published in the catalog, in nylon, parachute and polypropylene, with a listed standard goal size and custom sizes.',
+      'Cereburum Sports manufactures football goal nets in Sialkot. Choose from nylon, parachute and polypropylene grades in standard goal sizes or request a custom size.',
     ],
     sections: [
       {
@@ -57,7 +48,6 @@ export const catalogPages = [
         links: [{ href: '/products/nylon-105', label: 'Nylon 105' }, { href: '/products/custom', label: 'Custom sizes' }],
       },
     ],
-    links: sharedLinks,
     faqs: faqsById('manufacture', 'range', 'cities'),
     // TODO(owner): standard goal sizes you stock, and a starting pair price if you want one published.
     priceRows: [{ id: 'footballPair', label: 'Football goal net pair' }],
@@ -81,7 +71,6 @@ export const catalogPages = [
         links: [{ href: '/products/custom', label: 'Custom sizes' }],
       },
     ],
-    links: sharedLinks,
     faqs: faqsById('range', 'manufacture'),
     priceRows: [],
   },
@@ -92,7 +81,7 @@ export const catalogPages = [
     h1: 'Futsal goal nets',
     description: 'Futsal goal nets manufactured in Sialkot. See the nylon futsal grades in the Cereburum Sports catalog.',
     lede: [
-      'The futsal goal nets below are the grades already listed in the catalog, manufactured in Sialkot and supplied across Pakistan.',
+      'Cereburum Sports manufactures nylon futsal goal nets in Sialkot and supplies them across Pakistan.',
     ],
     sections: [
       {
@@ -103,12 +92,55 @@ export const catalogPages = [
         links: [{ href: '/products/custom', label: 'Custom sizes' }],
       },
     ],
-    links: sharedLinks,
     faqs: faqsById('range', 'cities'),
     priceRows: [],
+  },
+  {
+    slug: 'hockey-nets',
+    filterGroup: 'Hockey',
+    title: 'Hockey Goal Nets in Pakistan',
+    h1: 'Hockey goal nets',
+    description: 'Parachute hockey goal nets from Cereburum Sports in Sialkot, Pakistan. View mesh and customization options.',
+    lede: [
+      'Cereburum Sports supplies hockey goal nets from Sialkot, Pakistan.',
+    ],
+    sections: [
+      {
+        heading: 'Mesh and fit',
+        paragraphs: [
+          'Our Parachute hockey net uses a 1-inch box mesh with reinforced edges for attachment. Check your goal dimensions and ask us about colour or thickness options if you need a different finish.',
+        ],
+        links: [{ href: '/contact', label: 'Ask about hockey net sizing' }],
+      },
+    ],
+    faqs: faqsById('manufacture', 'cities'),
+  },
+  {
+    slug: 'custom-nets',
+    filterGroup: 'Custom',
+    title: 'Custom Sports Netting in Pakistan',
+    h1: 'Custom sports nets',
+    description: 'Made-to-measure sports netting from Cereburum Sports in Sialkot for non-standard grounds, courts and other sites in Pakistan.',
+    lede: [
+      'Cereburum Sports designs and manufactures made-to-measure nets in Sialkot, with installation available across Pakistan where site conditions allow.',
+    ],
+    sections: [
+      {
+        heading: 'Netting made to fit your space',
+        paragraphs: [
+          'For a non-standard ground, court or rooftop, share the site dimensions and how you use the space. We can help you choose the net shape, mesh size, material and colour.',
+        ],
+        links: [{ href: '/contact', label: 'Discuss a custom net' }],
+      },
+    ],
+    faqs: faqsById('manufacture', 'material', 'cities'),
   },
 ];
 
 export function getCatalogPage(slug) {
   return catalogPages.find((page) => page.slug === slug) || null;
+}
+
+export function getCatalogPageForGroup(group) {
+  return catalogPages.find((page) => page.filterGroup === group) || null;
 }
