@@ -346,7 +346,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className={styles.nettingResources} aria-labelledby="netting-resources-heading">
+      <section className={`section-pad ${styles.nettingResources}`} aria-labelledby="netting-resources-heading">
         <div className="container">
           <header className={styles.resourceIntro}>
             <h2 id="netting-resources-heading">Plan your sports netting project</h2>
