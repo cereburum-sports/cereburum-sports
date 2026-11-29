@@ -7,7 +7,6 @@ import { preloadHeroImage } from '@/lib/heroImage';
 import { getLocalBusinessSchema } from '@/lib/localBusiness';
 import { faqJsonLd } from '@/lib/buyerSchema';
 import { faqsById } from '@/data/buyerFaqs';
-import buyer from '@/components/buyer.module.css';
 import styles from './page.module.css';
 import { projects } from '@/data/projects';
 import { products } from '@/data/products';
@@ -375,24 +374,31 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className={`section-pad ${buyer.faq}`} aria-labelledby="home-faq-heading">
-        <div className="container">
-          <h2 id="home-faq-heading">Questions</h2>
-          <dl>
-            {homeFaqs.map((faq) => (
-              <div key={faq.id}>
-                <dt>{faq.q}</dt>
-                <dd>
+      <section className={`section-pad ${styles.homeFaq}`} aria-labelledby="home-faq-heading">
+        <div className={`container ${styles.faqLayout}`}>
+          <header className={styles.faqIntro}>
+            <h2 id="home-faq-heading">Questions about sports netting</h2>
+            <p>Have a question about your site? Send us your location and dimensions.</p>
+            <Link href="/contact" className="btn btn-outline">Contact our team</Link>
+          </header>
+          <div className={styles.faqItems}>
+            {homeFaqs.map((faq, index) => (
+              <details key={faq.id} className={styles.faqItem} open={index === 0}>
+                <summary>
+                  <span>{faq.q}</span>
+                  <span className={styles.faqToggle} aria-hidden="true" />
+                </summary>
+                <div className={styles.faqAnswer}>
                   <p>{faq.a}</p>
                   {faq.links?.length ? (
-                    <ul className={buyer.links}>
+                    <ul className={styles.resourceLinks} role="list">
                       {faq.links.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}
                     </ul>
                   ) : null}
-                </dd>
-              </div>
+                </div>
+              </details>
             ))}
-          </dl>
+          </div>
         </div>
       </section>
       <Testimonials />
