@@ -391,3 +391,76 @@
 .backLink { background:var(--surface-1); color:var(--text-primary); border-color:var(--line); }
 .backLink:hover { background:var(--surface-1); color:var(--text-primary); transform:none; }
 .jumpPill { color:var(--white); }
+
+.guideNote {
+  display: grid;
+  gap: clamp(24px, 4vw, 54px);
+  align-items: start;
+  margin-top: clamp(32px, 5vw, 68px);
+  padding: clamp(20px, 4vw, 52px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-1);
+}
+.guideNoteCopy h2 {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  font-weight: 400;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.guideNoteCopy p {
+  max-width: 64ch;
+  margin-top: 14px;
+  color: var(--gray-600);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.guideNoteResources h3 {
+  margin-bottom: 12px;
+  font-family: var(--font-editorial);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.guideNoteResources ul {
+  display: grid;
+  gap: 8px;
+}
+.guideNoteLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-0);
+  color: var(--sand-light);
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.guideNoteLink:hover {
+  border-color: var(--sand);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guideNoteThumbnail {
+  position: relative;
+  flex: 0 0 80px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+}
+.guideNoteThumbnail img { object-fit: cover; }
+@media (min-width: 850px) {
+  .guideNote:has(.guideNoteResources) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+@media (max-width: 599px) {
+  .guideNote { padding-inline-end: 44px; }
+  .guideNoteThumbnail { flex-basis: 64px; }
+}

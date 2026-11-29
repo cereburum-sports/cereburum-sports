@@ -166,7 +166,7 @@ export default async function GuidePage({ params }) {
       imageAlt: getGuideCoverAlt(item),
       eyebrow: item.categoryLabel || item.category,
       name: item.title,
-      cta: 'Read guide →',
+      cta: 'Read guide',
     }));
 
   const relatedItems =
@@ -179,13 +179,12 @@ export default async function GuidePage({ params }) {
           imageAlt: item.coverImageAlt || item.title,
           eyebrow: item.category || 'Installation',
           name: item.title,
-          cta: 'View project →',
+          cta: 'View project',
         }));
 
   const relatedMeta =
     relatedGuides.length > 0
       ? {
-          label: 'Keep learning',
           title: 'Related Guides',
           viewAllHref: '/guides',
           viewAllLabel: 'View all guides',
@@ -360,25 +359,45 @@ export default async function GuidePage({ params }) {
             </section>
           ) : null}
 
-          {guideNotes[guide.id]?.sections?.map((section) => (
-            <section key={section.heading} className={styles.block}>
-              <h2 className={`heading-md ${styles.blockTitle}`}>{section.heading}</h2>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph} className={styles.heroDesc}>{paragraph}</p>
-              ))}
-              {section.links?.length ? (
-                <ul className={styles.materialList}>
-                  {section.links.map((link) => (
-                    <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
-                  ))}
-                </ul>
-              ) : null}
-            </section>
-          ))}
+          {guideNotes[guide.id]?.sections?.map((section, index) => {
+            const headingId = `guide-note-${index + 1}`;
+
+            return (
+              <section key={section.heading} className={styles.guideNote} aria-labelledby={headingId}>
+                <div className={styles.guideNoteCopy}>
+                  <h2 id={headingId}>{section.heading}</h2>
+                  {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+                {section.links?.length ? (
+                  <div className={styles.guideNoteResources}>
+                    <h3>Related resources</h3>
+                    <ul role="list">
+                      {section.links.map((link) => {
+                        const project = projects.find((item) => link.href === `/works/${item.id}`);
+                        return (
+                          <li key={link.href}>
+                            <Link href={link.href} className={styles.guideNoteLink}>
+                              {project?.coverImage ? (
+                                <span className={styles.guideNoteThumbnail}>
+                                  <Image src={project.coverImage} alt="" fill sizes="88px" />
+                                </span>
+                              ) : null}
+                              <span>{link.label}</span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ) : null}
+              </section>
+            );
+          })}
         </div>
       </article>
 
       <RelatedCards
+        id="related-guides"
         label={relatedMeta.label}
         title={relatedMeta.title}
         viewAllHref={relatedMeta.viewAllHref}

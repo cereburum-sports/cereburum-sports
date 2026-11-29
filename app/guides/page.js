@@ -4,6 +4,7 @@ import { absoluteUrl, absoluteMediaUrl } from '@/lib/siteUrl';
 import { breadcrumbJsonLd } from '@/components/Breadcrumbs';
 import { buyerGuides } from '@/data/buyerGuides';
 import Link from 'next/link';
+import styles from './guides.module.css';
 
 const guidesUrl = absoluteUrl('/guides');
 const breadcrumbItems = [
@@ -106,15 +107,37 @@ export default async function GuidesPage({ searchParams }) {
         breadcrumbItems={breadcrumbItems}
         activeFilter={activeFilter}
       />
-      <section className="section-pad" aria-labelledby="buyer-guides-heading">
+      <section className={`section-pad ${styles.resourceSection}`} aria-labelledby="buyer-guides-heading">
         <div className="container">
-          <h2 id="buyer-guides-heading" className="heading-md">Pricing, materials and rooftops</h2>
-          <ul>
+          <div className={styles.resourceHeader}>
+            <p className={styles.resourceEyebrow}>Practical resources</p>
+            <h2 id="buyer-guides-heading" className={`heading-md ${styles.resourceTitle}`}>Pricing, materials and rooftops</h2>
+            <p className={styles.resourceIntro}>Explore netting guides, installation information and options for school sports grounds.</p>
+          </div>
+          <ul className={styles.resourceGrid}>
             {buyerGuides.map((guide) => (
-              <li key={guide.slug}><Link href={`/guides/${guide.slug}`}>{guide.h1}</Link></li>
+              <li key={guide.slug}>
+                <Link className={styles.resourceCard} href={`/guides/${guide.slug}`}>
+                  <span className={styles.resourceType}>{guide.kicker} guide</span>
+                  <span className={styles.resourceLinkTitle}>{guide.h1}</span>
+                  <span className={styles.resourceAction}>Explore guide</span>
+                </Link>
+              </li>
             ))}
-            <li><Link href="/services/cricket-net-installation-pakistan">Cricket net installation across Pakistan</Link></li>
-            <li><Link href="/services/school-sports-ground-netting">School sports ground netting</Link></li>
+            <li>
+              <Link className={styles.resourceCard} href="/services/cricket-net-installation-pakistan">
+                <span className={styles.resourceType}>Installation</span>
+                <span className={styles.resourceLinkTitle}>Cricket net installation across Pakistan</span>
+                <span className={styles.resourceAction}>Explore service</span>
+              </Link>
+            </li>
+            <li>
+              <Link className={styles.resourceCard} href="/services/school-sports-ground-netting">
+                <span className={styles.resourceType}>Schools</span>
+                <span className={styles.resourceLinkTitle}>School sports ground netting</span>
+                <span className={styles.resourceAction}>Explore service</span>
+              </Link>
+            </li>
           </ul>
         </div>
       </section>

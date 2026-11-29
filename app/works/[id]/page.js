@@ -306,7 +306,6 @@ export default async function ProjectPage({ params }) {
 
       <RelatedCards
         id="related-projects"
-        variant="project"
         label={relatedIsMixed ? 'More projects' : `More in ${project.category}`}
         title={relatedIsMixed ? 'Related Installations' : 'Similar Projects'}
         viewAllHref={relatedIsMixed ? '/works' : categoryHref}

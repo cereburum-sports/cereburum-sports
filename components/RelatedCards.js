@@ -5,7 +5,6 @@ import styles from './RelatedCards.module.css';
 /**
  * @param {{
  *   id?: string,
- *   variant?: 'project',
  *   label?: string,
  *   title: string,
  *   viewAllHref?: string,
@@ -24,7 +23,6 @@ import styles from './RelatedCards.module.css';
  */
 export default function RelatedCards({
   id,
-  variant,
   label,
   title,
   viewAllHref,
@@ -34,23 +32,21 @@ export default function RelatedCards({
 }) {
   if (!items?.length) return null;
 
-  const projectVariant = variant === 'project';
-
   return (
     <section
       id={id}
-      className={projectVariant ? `${styles.relatedSection} ${styles.projectVariant}` : styles.relatedSection}
+      className={styles.relatedSection}
       aria-label={ariaLabel || title}
     >
       <div className="container">
         <div className={`${styles.relatedHeader} reveal`}>
           <div>
             {label ? <span className="section-label">{label}</span> : null}
-            <h2 className={`heading-lg ${styles.relatedTitle}`}>{title}</h2>
+            <h2 className={styles.relatedTitle}>{title}</h2>
           </div>
           {viewAllHref ? (
             <Link href={viewAllHref} className={styles.relatedLink}>
-              {viewAllLabel || 'View all'}{projectVariant ? null : ' →'}
+              {viewAllLabel || 'View all'}
             </Link>
           ) : null}
         </div>
@@ -65,9 +61,7 @@ export default function RelatedCards({
                     alt={item.imageAlt || item.name}
                     fill
                     className={styles.relatedImage}
-                    sizes={projectVariant
-                      ? '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1359px) 33vw, 405px'
-                      : '(max-width: 768px) 100vw, 33vw'}
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1359px) 33vw, 405px"
                   />
                 ) : null}
               </div>
@@ -75,8 +69,8 @@ export default function RelatedCards({
                 {item.eyebrow ? (
                   <span className={styles.relatedSubtitle}>{item.eyebrow}</span>
                 ) : null}
-                <span className={styles.relatedName}>{item.name}</span>
-                <span className={styles.relatedCta}>{item.cta || 'View →'}</span>
+                <h3 className={styles.relatedName}>{item.name}</h3>
+                <span className={styles.relatedCta}>{item.cta || 'View'}</span>
               </div>
             </Link>
           ))}
