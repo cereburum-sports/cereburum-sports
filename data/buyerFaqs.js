@@ -23,8 +23,9 @@ export const buyerFaqs = [
   {
     id: 'school',
     q: 'Do you install netting for schools?',
-    a: 'Yes. We have installed a school sports enclosure at Bloomfield Hall School, Kharian: Parachute 36 sides, Parachute 24 roof, 40 ft by 40 ft, and 20 ft height. Share the ground size and the sport and we will confirm what is possible.',
+    a: 'Yes. We install sports netting for schools, colleges and universities across Pakistan. We have provided netting services at FAST Islamabad, Bloomfield Hall School in Khariyan and Multan, Paktill School in Peshawar, and other institutes. Share your ground dimensions and the sports your students play, and we can help you choose a suitable setup.',
     links: [
+      { href: '/works/futsal-ground-fast-islamabad', label: 'FAST Islamabad futsal project' },
       { href: '/works/bloomfield-hall-school-khariyan', label: 'Bloomfield Hall School project' },
       { href: '/services/school-sports-ground-netting', label: 'School sports ground netting' },
     ],
