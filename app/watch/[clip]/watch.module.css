@@ -1,0 +1,26 @@
+.page {
+  margin-top: var(--nav-h);
+  padding-block: 1.5rem 4rem;
+  background: var(--surface-0);
+}
+
+.content {
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 68vh;
+  margin-block: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #000;
+}
+
+.description {
+  margin-block: 1rem 1.5rem;
+  color: var(--gray-400);
+}

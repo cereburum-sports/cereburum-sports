@@ -5,9 +5,15 @@ import { catalogPages } from '@/data/catalogPages';
 import { buyerGuides } from '@/data/buyerGuides';
 import { servicePages } from '@/data/servicePages';
 import { locations } from '@/data/locations';
-import { getSiteUrl } from '@/lib/siteUrl';
+import { watchVideos } from '@/data/watchVideos';
+import { absoluteUrl, getSiteUrl } from '@/lib/siteUrl';
 
 const BASE_URL = getSiteUrl();
+
+// Next.js inserts video fields directly into the XML.
+function escapeXml(text) {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 
 export default function sitemap() {
   const staticEntries = [
@@ -68,6 +74,15 @@ export default function sitemap() {
   return [
     ...staticEntries,
     ...projectEntries,
+    ...watchVideos.map(({ path, video, title, description }) => ({
+      url: absoluteUrl(path),
+      videos: [{
+        title: escapeXml(title),
+        description: escapeXml(description),
+        thumbnail_loc: escapeXml(absoluteUrl(video.poster)),
+        content_loc: escapeXml(absoluteUrl(video.url)),
+      }],
+    })),
     ...guideEntries,
     ...productEntries,
     ...catalogEntries,
