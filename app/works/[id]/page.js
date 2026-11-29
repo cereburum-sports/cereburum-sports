@@ -103,21 +103,18 @@ export default async function ProjectPage({ params }) {
   const { items: related, mixed: relatedIsMixed } = getRelatedProjects(project);
   const city = (project.location || 'Pakistan').split(',')[0].trim();
   const cityPage = locationForCity(city);
-  const gradeLinks = ['cricket-net-72', 'cricket-net-66', 'cricket-net-36', 'cricket-net-24', 'cricket-net-12']
+  const nettingGrades = ['cricket-net-72', 'cricket-net-66', 'cricket-net-36', 'cricket-net-24', 'cricket-net-12']
     .map(getProductById)
-    .filter((product) => product && projectUsesProduct(project, product))
-    .map((product) => ({ label: product.title, href: `/products/${product.id}` }));
+    .filter((product) => product && projectUsesProduct(project, product));
   const planningLinks = [
     cityPage ? { href: `/locations/${cityPage.slug}`, label: `Installation in ${cityPage.city}` } : null,
     project.id === 'bloomfield-hall-school-khariyan' ? { href: '/services/school-sports-ground-netting', label: 'School sports ground netting' } : null,
     { href: '/services/cricket-net-installation-pakistan', label: 'Cricket net installation' },
-    ...gradeLinks,
   ].filter(Boolean);
   const projectDetails = [
     ['Client type', project.clientType],
     ['Challenge', project.challenge],
     ['Solution', project.solution],
-    ['Net specification', project.netSpec],
     ['Frame', project.frame],
     ['Timeline', project.timeline],
   ].filter(([, value]) => typeof value === 'string' && value.trim());
@@ -204,6 +201,48 @@ export default async function ProjectPage({ params }) {
         <div className="container">
           <h2 className="heading-md" style={{ color: 'var(--text-primary)' }}>Project Gallery</h2>
           <ClientGallery media={project.media} projectTitle={project.title} />
+          <section className={styles.nettingPanel} aria-labelledby="netting-used-heading">
+            <div>
+              <h2 id="netting-used-heading">Netting used</h2>
+              {project.netSpec && !project.nettingUses && !nettingGrades.some((grade) => grade.title === project.netSpec) ? (
+                <p>{project.netSpec}</p>
+              ) : null}
+              {!nettingGrades.length && !project.netSpec ? <p>The netting grade is unspecified for this project.</p> : null}
+            </div>
+            {nettingGrades.length ? (
+              <ul role="list" className={styles.nettingLinks}>
+                {nettingGrades.map((grade) => {
+                  const use = project.nettingUses?.[grade.id];
+                  const specs = grade.specs.filter(({ label }) => label === 'Mesh Size' || label === 'Gauge');
+                  return (
+                    <li key={grade.id}>
+                      <Link href={`/products/${grade.id}`} className={styles.nettingCard}>
+                        {grade.image ? (
+                          <div className={styles.nettingVisual}>
+                            <Image src={grade.image} alt="" fill sizes="(max-width: 599px) 360px, 420px" />
+                          </div>
+                        ) : null}
+                        <div className={styles.nettingCardBody}>
+                          {use ? <span className={styles.nettingUse}>{use}</span> : null}
+                          <h3>{grade.title}</h3>
+                          {grade.aliases?.length ? <span className={styles.nettingAlias}>Also known as {grade.aliases.join(', ')}</span> : null}
+                          {specs.length ? (
+                            <dl className={styles.nettingSpecs}>
+                              {specs.map(({ label, value }) => (
+                                <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                              ))}
+                            </dl>
+                          ) : null}
+                        </div>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <Link href="/products" className={styles.nettingLink}>Browse netting grades</Link>
+            )}
+          </section>
           <section className={styles.planningPanel} aria-labelledby="ground-planning-heading">
             <div className={styles.planningCopy}>
               <h2 id="ground-planning-heading">Planning a ground of your own?</h2>
