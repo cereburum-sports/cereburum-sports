@@ -195,6 +195,52 @@ const process = [
   { title: 'From manufacture to installation', desc: 'Custom netting, supply and professional installation across Pakistan.' },
 ];
 
+const rooftopProject = projects.find((project) => project.id === 'roof-top-net-sialkot');
+const schoolNettingPhoto = featured.media.find((item) => item.url.endsWith('/bloomfield-hall-school-khariyan-3.webp'));
+
+const nettingResources = [
+  {
+    id: 'sialkot-maker-heading',
+    title: 'Sports net manufacturers in Sialkot',
+    description: 'Cereburum Sports manufactures, supplies and installs sports nets from Sialkot: cricket practice and arena netting, including roof netting, football and futsal goal nets, badminton and court nets, hockey nets, and custom sizes.',
+    image: { src: '/images/about_hero/about_hero.webp', alt: 'Industrial net-making machine threaded with white yarn' },
+    links: [['/about', 'About the workshop']],
+  },
+  {
+    id: 'rooftop-heading',
+    title: 'Rooftop cricket practice nets',
+    description: 'Rooftop installations are common. A bamboo frame is the cost-effective option, and an iron frame is the more durable one. Feasibility still depends on the roof layout and access. Published Sialkot rooftops include Gohadpur, Daska Road and an L-shaped house roof.',
+    image: { src: rooftopProject.coverImage, alt: 'Floodlit rooftop cricket net enclosure in Gohadpur, Sialkot' },
+    links: [
+      ['/guides/rooftop-cricket-practice-net', 'Rooftop guide'],
+      ['/works/roof-top-net-sialkot', 'Gohadpur'],
+      ['/works/roof-top-net-sialkot-daska-road', 'Daska Road'],
+      ['/works/house-roof-top-net-sialkot', 'House rooftop'],
+    ],
+  },
+  {
+    id: 'school-heading',
+    title: 'School and academy netting',
+    description: 'Bloomfield Hall School in Kharian has a 40 ft by 40 ft enclosure, 20 ft high, with Parachute 36 sides and a Parachute 24 roof. Share the ground size and the sports students play.',
+    image: { src: schoolNettingPhoto?.url ?? featured.coverImage, alt: 'Netting enclosure at Bloomfield Hall School, Kharian' },
+    links: [
+      ['/works/bloomfield-hall-school-khariyan', 'Bloomfield Hall School'],
+      ['/services/school-sports-ground-netting', 'School sports ground netting'],
+    ],
+  },
+  {
+    id: 'cost-heading',
+    title: 'What our nets cost',
+    // TODO(owner): add 2–3 starting ranges for a 100×10 practice panel, a rooftop cage, and a full arena.
+    description: 'Quotes depend on size, material and structure. Standard sizes and custom sizes are both available. Indicative prices are published only after we add them.',
+    image: { src: '/images/product_hero/product_hero_02.webp', alt: 'Close-up of white netting mesh' },
+    links: [
+      ['/guides/cricket-net-price-pakistan', 'How cricket net pricing works'],
+      ['/guides/cricket-arena-cost-pakistan', 'Arena cost'],
+    ],
+  },
+];
+
 export default function HomePage() {
   preloadHeroImage(heroPhotos[0]);
 
@@ -300,46 +346,29 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className={`section-pad ${buyer.section}`} aria-labelledby="sialkot-maker-heading">
-        <div className="container">
-          <h2 id="sialkot-maker-heading">Sports net manufacturers in Sialkot</h2>
-          <p>Cereburum Sports manufactures, supplies and installs sports nets from Sialkot: cricket practice and arena netting, including roof netting, football and futsal goal nets, badminton and court nets, hockey nets, and custom sizes.</p>
-          <ul className={buyer.links}><li><Link href="/about">About the workshop</Link></li></ul>
+      <div className={styles.nettingResources}>
+        <div className={`container ${styles.resourceGrid}`}>
+          {nettingResources.map(({ id, title, description, image, links }) => (
+            <section key={id} className={styles.resourceCard} aria-labelledby={id}>
+              <div className={styles.resourceImage}>
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 767px) calc(100vw - 56px), (max-width: 1360px) 46vw, 620px"
+                />
+              </div>
+              <div className={styles.resourceContent}>
+                <h2 id={id}>{title}</h2>
+                <p>{description}</p>
+                <ul className={styles.resourceLinks} role="list">
+                  {links.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}
+                </ul>
+              </div>
+            </section>
+          ))}
         </div>
-      </section>
-      <section className={`section-pad ${buyer.section}`} aria-labelledby="rooftop-heading">
-        <div className="container">
-          <h2 id="rooftop-heading">Rooftop cricket practice nets</h2>
-          <p>Rooftop installations are common. A bamboo frame is the cost-effective option, and an iron frame is the more durable one. Feasibility still depends on the roof layout and access. Published Sialkot rooftops include Gohadpur, Daska Road and an L-shaped house roof.</p>
-          <ul className={buyer.links}>
-            <li><Link href="/guides/rooftop-cricket-practice-net">Rooftop guide</Link></li>
-            <li><Link href="/works/roof-top-net-sialkot">Gohadpur</Link></li>
-            <li><Link href="/works/roof-top-net-sialkot-daska-road">Daska Road</Link></li>
-            <li><Link href="/works/house-roof-top-net-sialkot">House rooftop</Link></li>
-          </ul>
-        </div>
-      </section>
-      <section className={`section-pad ${buyer.section}`} aria-labelledby="school-heading">
-        <div className="container">
-          <h2 id="school-heading">School and academy netting</h2>
-          <p>Bloomfield Hall School in Kharian has a 40 ft by 40 ft enclosure, 20 ft high, with Parachute 36 sides and a Parachute 24 roof. Share the ground size and the sports students play.</p>
-          <ul className={buyer.links}>
-            <li><Link href="/works/bloomfield-hall-school-khariyan">Bloomfield Hall School</Link></li>
-            <li><Link href="/services/school-sports-ground-netting">School sports ground netting</Link></li>
-          </ul>
-        </div>
-      </section>
-      <section className={`section-pad ${buyer.section}`} aria-labelledby="cost-heading">
-        <div className="container">
-          {/* TODO(owner): add 2–3 starting ranges for a 100×10 practice panel, a rooftop cage, and a full arena. */}
-          <h2 id="cost-heading">What our nets cost</h2>
-          <p>Quotes depend on size, material and structure. Standard sizes and custom sizes are both available. Indicative prices are published only after we add them.</p>
-          <ul className={buyer.links}>
-            <li><Link href="/guides/cricket-net-price-pakistan">How cricket net pricing works</Link></li>
-            <li><Link href="/guides/cricket-arena-cost-pakistan">Arena cost</Link></li>
-          </ul>
-        </div>
-      </section>
+      </div>
       <section className={`section-pad ${buyer.faq}`} aria-labelledby="home-faq-heading">
         <div className="container">
           <h2 id="home-faq-heading">Questions</h2>
