@@ -8,6 +8,8 @@ import RelatedCards from '@/components/RelatedCards';
 import styles from './project.module.css';
 import ClientGallery from './ClientGallery';
 import { locationForCity } from '@/data/locations';
+import { getProductById } from '@/data/products';
+import { projectUsesProduct } from '@/lib/productCopy';
 
 export async function generateStaticParams() {
   return projects.map((project) => ({
@@ -101,19 +103,15 @@ export default async function ProjectPage({ params }) {
   const { items: related, mixed: relatedIsMixed } = getRelatedProjects(project);
   const city = (project.location || 'Pakistan').split(',')[0].trim();
   const cityPage = locationForCity(city);
-  const projectText = `${project.desc || ''} ${(project.highlights || []).join(' ')}`;
-  const gradeLinks = [
-    ['Parachute 72', '/products/cricket-net-72'],
-    ['Parachute 66', '/products/cricket-net-66'],
-    ['Parachute 36', '/products/cricket-net-36'],
-    ['Parachute 24', '/products/cricket-net-24'],
-    ['Parachute 12', '/products/cricket-net-12'],
-  ].filter(([name]) => new RegExp(`\\b${name}\\b`).test(projectText));
+  const gradeLinks = ['cricket-net-72', 'cricket-net-66', 'cricket-net-36', 'cricket-net-24', 'cricket-net-12']
+    .map(getProductById)
+    .filter((product) => product && projectUsesProduct(project, product))
+    .map((product) => ({ label: product.title, href: `/products/${product.id}` }));
   const planningLinks = [
     cityPage ? { href: `/locations/${cityPage.slug}`, label: `Installation in ${cityPage.city}` } : null,
     project.id === 'bloomfield-hall-school-khariyan' ? { href: '/services/school-sports-ground-netting', label: 'School sports ground netting' } : null,
     { href: '/services/cricket-net-installation-pakistan', label: 'Cricket net installation' },
-    ...gradeLinks.map(([label, href]) => ({ href, label })),
+    ...gradeLinks,
   ].filter(Boolean);
   const projectDetails = [
     ['Client type', project.clientType],
