@@ -11,13 +11,13 @@ export default function PriceNote({ id, label }) {
   );
 }
 
-export function PriceTable({ rows }) {
+export function PriceTable({ rows, wrapperClassName }) {
   const filled = rows
     .map((row) => ({ ...row, value: priceValue(row.id) }))
     .filter((row) => row.value);
   if (!filled.length) return null;
 
-  return (
+  const table = (
     <table>
       <caption>Indicative prices. A quote is still required.</caption>
       <thead>
@@ -36,4 +36,6 @@ export function PriceTable({ rows }) {
       </tbody>
     </table>
   );
+
+  return wrapperClassName ? <div className={wrapperClassName}>{table}</div> : table;
 }
