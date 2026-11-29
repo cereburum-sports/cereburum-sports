@@ -4,8 +4,8 @@ import Image from 'next/image';
 import { absoluteUrl } from '@/lib/siteUrl';
 import { getLocalBusinessSchema } from '@/lib/localBusiness';
 import { breadcrumbJsonLd } from '@/components/Breadcrumbs';
+import { locations } from '@/data/locations';
 import styles from './about.module.css';
-import buyer from '@/components/buyer.module.css';
 
 const WHATSAPP_NUMBER = '923187768296';
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=Hello%2C%20I%27d%20like%20to%20learn%20more%20about%20Cereburum%20Sports.`;
@@ -114,6 +114,14 @@ const timeline = [
   },
 ];
 
+const installedLocations = locations
+  .filter((location) => location.projectIds.length > 0)
+  .sort((a, b) => {
+    if (a.slug === 'sialkot') return -1;
+    if (b.slug === 'sialkot') return 1;
+    return a.city.localeCompare(b.city);
+  });
+
 export default function AboutPage() {
   return (
     <>
@@ -132,30 +140,53 @@ export default function AboutPage() {
         actions={<Link href="/works" className="btn btn-primary">Explore our projects</Link>}
       />
 
-      <section className={`section-pad ${buyer.section}`} aria-labelledby="what-we-make-heading">
+      <section className={`section-pad ${styles.aboutDetails}`} aria-label="About our sports netting work">
         <div className="container">
-          <h2 id="what-we-make-heading">What we make</h2>
-          <p>Cereburum Sports manufactures, supplies and installs sports nets: cricket practice and arena netting, including roof netting, football and futsal goal nets, badminton and court nets, hockey nets, and custom sizes.</p>
-          <h2>Where we install</h2>
-          <p>The workshop is in Sialkot. We deliver and install across Pakistan where it is practical, including Lahore, Karachi, Islamabad and Rawalpindi, and the cities already shown in the project list. There is no separate office in those cities.</p>
-          <ul className={buyer.links}>
-            <li><Link href="/locations/sialkot">Sialkot</Link></li>
-            <li><Link href="/locations/lahore">Lahore</Link></li>
-            <li><Link href="/locations/karachi">Karachi</Link></li>
-            <li><Link href="/locations/islamabad">Islamabad</Link></li>
-            <li><Link href="/locations/rawalpindi">Rawalpindi</Link></li>
-          </ul>
-          <h2>Local manufacture and imported nets</h2>
-          <p>The nets are made in Sialkot, in custom sizes when you need them, and the installation team fits them where the site allows. Factory visits are welcome. That is the practical difference from buying a net and arranging installation separately.</p>
-          <h2>Installed work</h2>
-          <p>The public timeline includes more than 100 projects by 2025. These pages show a school enclosure, two arenas and a Sialkot rooftop.</p>
-          {/* TODO(owner): approved testimonials or a Google review embed. Do not invent reviews or ratings. */}
-          <ul className={buyer.links}>
-            <li><Link href="/works/bloomfield-hall-school-khariyan">Bloomfield Hall School</Link></li>
-            <li><Link href="/works/cricket-arena-nowshera">Nowshera arena</Link></li>
-            <li><Link href="/works/cricket-arena-mirpur">Mirpur arena</Link></li>
-            <li><Link href="/works/roof-top-net-sialkot">Gohadpur rooftop</Link></li>
-          </ul>
+          <header className={styles.aboutDetailsHeader}>
+            <p className={styles.aboutDetailsEyebrow}>About Cereburum Sports</p>
+            <h2 className={styles.aboutDetailsTitle}>From Sialkot to sports grounds across Pakistan</h2>
+            <p className={styles.aboutDetailsIntro}>Learn what we make, where we work, and explore examples of completed installations.</p>
+          </header>
+
+          <div className={styles.aboutDetailsGrid}>
+            <article className={styles.aboutDetailsCard}>
+              <span className={styles.aboutDetailsLabel}>Our products</span>
+              <h3>What we make</h3>
+              <p>Cereburum Sports manufactures, supplies and installs sports nets: cricket practice and arena netting, including roof netting, football and futsal goal nets, badminton and court nets, hockey nets, and custom sizes.</p>
+            </article>
+
+            <article className={styles.aboutDetailsCard}>
+              <span className={styles.aboutDetailsLabel}>Completed projects</span>
+              <h3>Where we’ve installed so far</h3>
+              <p>The workshop is in Sialkot. Our completed projects include sports net installations in the cities and towns below.</p>
+              <ul className={styles.aboutLinkList} aria-label="Installation locations">
+                {installedLocations.map((location) => (
+                  <li key={location.slug}>
+                    <Link href={`/locations/${location.slug}`}>{location.city}</Link>
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            <article className={styles.aboutDetailsCard}>
+              <span className={styles.aboutDetailsLabel}>Made in Sialkot</span>
+              <h3>Local manufacture and imported nets</h3>
+              <p>The nets are made in Sialkot, in custom sizes when you need them, and the installation team fits them where the site allows. Factory visits are welcome. That is the practical difference from buying a net and arranging installation separately.</p>
+            </article>
+
+            <article className={styles.aboutDetailsCard}>
+              <span className={styles.aboutDetailsLabel}>Project archive</span>
+              <h3>Installed work</h3>
+              <p>The public timeline includes more than 100 projects by 2025. These pages show a school enclosure, two arenas and a Sialkot rooftop.</p>
+              {/* TODO(owner): approved testimonials or a Google review embed. Do not invent reviews or ratings. */}
+              <ul className={styles.aboutLinkList} aria-label="Selected installations">
+                <li><Link href="/works/bloomfield-hall-school-khariyan">Bloomfield Hall School</Link></li>
+                <li><Link href="/works/cricket-arena-nowshera">Nowshera arena</Link></li>
+                <li><Link href="/works/cricket-arena-mirpur">Mirpur arena</Link></li>
+                <li><Link href="/works/roof-top-net-sialkot">Gohadpur rooftop</Link></li>
+              </ul>
+            </article>
+          </div>
         </div>
       </section>
 
