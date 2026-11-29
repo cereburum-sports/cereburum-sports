@@ -276,7 +276,29 @@ export default function HomePage() {
         </div>
       </section>
       <section className={`section-pad ${styles.processSection}`} aria-labelledby="process-heading">
-        <div className="container"><div className={`${styles.sectionHead} reveal`}><div><span className="section-label">From the first conversation</span><h2 id="process-heading">A clear path to your ground.</h2></div></div><ol className={styles.processGrid}>{process.map((step, i) => <li key={step.title} className="reveal" style={{ '--reveal-delay': `${i * 50}ms` }}><span className={styles.stepNumber}>0{i + 1}</span><h3>{step.title}</h3><p>{step.desc}</p></li>)}</ol></div>
+        <div className="container">
+          <div className={styles.processPanel}>
+            <div className={styles.processIntro}>
+              <div className={styles.processCourt} aria-hidden="true" />
+              <div className={`${styles.processCopy} reveal`}>
+                <span className="section-label">From the first conversation</span>
+                <h2 id="process-heading">A clear path to your ground.</h2>
+                <Link href="/contact" className="btn btn-primary">Discuss your project</Link>
+              </div>
+            </div>
+            <ol className={styles.processSteps} role="list">
+              {process.map((step, index) => (
+                <li key={step.title} className={styles.processStep}>
+                  <span className={styles.stepNumber} aria-hidden="true">0{index + 1}</span>
+                  <div className={`${styles.stepCopy} reveal`} style={{ '--reveal-delay': `${index * 50}ms` }}>
+                    <h3>{step.title}</h3>
+                    <p>{step.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </section>
       <section className={`section-pad ${buyer.section}`} aria-labelledby="sialkot-maker-heading">
         <div className="container">
