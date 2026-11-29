@@ -193,164 +193,159 @@
 }
 
 .contentPanel {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.6rem;
+  gap: clamp(24px, 3vw, 36px);
 }
-
 .headingBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
+  display: grid;
+  gap: 12px;
 }
-
 .eyebrow {
-  color:var(--text-primary);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: uppercase;
+  color: var(--sand-light);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
-
 .title {
-  color:var(--text-primary);
-  line-height: 0.95;
-  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  line-height: 1;
+  text-wrap: balance;
 }
-
 .desc {
+  max-width: 62ch;
   color: var(--gray-600);
   font-size: 1.05rem;
-  line-height: 1.75;
-  max-width: 62ch;
-  margin-top: 0.35rem;
+  line-height: 1.7;
 }
-
+.specsPanel,.detailPanel,.compareSection {
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-1);
+}
+.sectionTitle {
+  color: var(--text-primary);
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  line-height: 1.15;
+}
 .specsGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(12px, 2vw, 28px);
+  margin-top: 16px;
 }
-
 .specItem {
-  background: var(--surface-1);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 0.95rem 1rem 0.9rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  position: relative;
-  overflow: hidden;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
 }
-
-.specItem::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--gradient-sand);
-}
-
-.specLabel {
-  color:var(--text-primary);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
-.specValue {
-  color:var(--text-primary);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.sectionTitle {
-  color:var(--text-primary);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
+.specLabel { color: var(--gray-400); font-size: .875rem; }
+.specValue { color: var(--text-primary); font-size: 1rem; font-weight: 600; line-height: 1.4; }
 .featureList {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.65rem;
+  gap: 10px;
+  margin-top: 14px;
 }
-
 .featureItem {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 10px;
   color: var(--gray-600);
-  font-size: 0.95rem;
-  line-height: 1.45;
-  padding: 0.15rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
 }
-
 .featureCheck {
-  width: 1.45rem;
-  height: 1.45rem;
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  height: 24px;
   border-radius: 50%;
-  flex-shrink: 0;
+  color: var(--sand-light);
+  background: color-mix(in srgb, var(--sand) 13%, var(--surface-0));
+}
+.detailSection + .detailSection {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.detailTitle {
+  color: var(--text-primary);
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.25;
+}
+.detailText,.enquiryText {
+  max-width: 64ch;
+  color: var(--gray-600);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.detailText { margin-top: 6px; }
+.detailLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.detailLinks li { max-width: 100%; }
+.detailLinks a {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  color:var(--ink);
-  background: var(--gradient-sand);
-  margin-top: 0.05rem;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid color-mix(in srgb, var(--sand) 28%, var(--line));
+  border-radius: var(--radius-md);
+  color: var(--sand-light);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
-
-.enquiry {
+.detailLinks a:hover { background: var(--sand-light); color: var(--ink); }
+.projectLinks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  margin-top: 16px;
+}
+.projectLinks li { border-top: 1px solid var(--line); }
+.projectLinks a {
   display: flex;
-  flex-direction: column;
-  gap: 0.95rem;
-  padding: 1.1rem 1.25rem;
-  border-radius: var(--radius-lg);
+  align-items: center;
+  min-height: 44px;
+  padding-block: 8px;
+  color: var(--sand-light);
+  font-size: .95rem;
+  line-height: 1.4;
+}
+.projectLinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.enquiry {
+  display: grid;
+  gap: 18px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid color-mix(in srgb, var(--sand) 35%, var(--line));
+  border-radius: 14px;
   background: var(--surface-1);
-  border: 1px solid var(--line);
-  box-shadow: none;
 }
-
 .enquiryTitle {
-  color:var(--text-primary);
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin-bottom: 0.2rem;
+  color: var(--text-primary);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  line-height: 1.15;
+  margin-bottom: 8px;
 }
-
-.enquiryText {
-  color: var(--gray-400);
-  font-size: 0.88rem;
-  line-height: 1.5;
-  max-width: 52ch;
-}
-
 .ctaRow {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
-
-.ctaBtn {
-  width: 100%;
-  justify-content: center;
-  text-align: center;
-  padding: 0.65rem 1rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
+.ctaBtn { width: 100%; }
 
 .relatedSection {
   padding: 4rem 0 5rem;
@@ -469,31 +464,26 @@
     cursor: default;
   }
 
-  .specsGrid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .ctaRow {
+  .ctaRow,.projectLinks {
     grid-template-columns: 1fr;
   }
 }
 
-.compareSection {
-  margin-top: 1.75rem;
-}
-
 .compareNote {
   color: var(--gray-400);
-  font-size: 0.9rem;
-  margin: 0.35rem 0 0.85rem;
+  font-size: 1rem;
+  margin: 8px 0 16px;
 }
 
 .compareWrap {
   overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
 }
 
 .compareTable {
   width: 100%;
+  min-width: 34rem;
   border-collapse: collapse;
   font-size: 0.9rem;
 }
@@ -504,9 +494,11 @@
   padding: 0.6rem 0.75rem;
   border-bottom: 1px solid var(--line);
   color: var(--text-primary);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
+.compareTable thead { background: var(--surface-0); }
+.compareTable tbody tr:last-child > * { border-bottom: 0; }
 .compareTable th {
   color: var(--sand-dark);
   font-weight: 600;
@@ -518,25 +510,18 @@
   text-underline-offset: 0.2em;
 }
 
-.compareTable a:hover {
-  color: var(--sand-dark);
+.compareTable a:hover { color: var(--white); }
+
+@media (max-width: 599px) {
+  .detailPanel { padding-inline-end: 44px; }
 }
 
 /* Ground Builder: remove atmospheric decoration, retain functional imagery. */
 .heroGrid { display: none; }
-/* Ground Builder product detail: gallery first, unframed specifications. */
 .hero { padding:calc(var(--nav-h) + 36px) 0 64px; }
 .heroBg { display:none; }
-.title { font-size:4rem; }
 .imageFrame { background:var(--surface-1); border:1px solid var(--line); box-shadow:none; }
-.specsGrid { gap:0 24px; }
-.specItem { border:0; border-top:1px solid var(--line); padding:14px 0; background:transparent; border-radius:0; }
-.specItem::before { display:none; }
-.specLabel,.eyebrow { color:var(--gray-400); text-transform:none; }
-.sectionTitle { text-transform:none; font-size:1rem; }
-.enquiry { background:var(--surface-1); border:0; border-left:3px solid var(--sand); padding:24px; border-radius:0; }
 .relatedCard { border:0; border-bottom:1px solid var(--line); }
 .relatedBody { padding:18px 0; }
 .relatedName { font-family:var(--font-editorial); font-weight:400; font-size:1.4rem; }
 .relatedCard:hover { transform:none; }
-@media(max-width:599px) { .title { font-size:3rem; } .enquiry { padding:20px; } }
