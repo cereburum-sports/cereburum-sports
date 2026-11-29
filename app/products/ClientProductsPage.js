@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { productFilterGroups } from '@/data/products';
 import { categoryPathFor } from '@/lib/productRoutes';
 import PageHero from '@/components/PageHero';
+import { preloadHeroImage } from '@/lib/heroImage';
 import styles from './products.module.css';
 
 export const productHeroPhotos = [
@@ -13,12 +14,8 @@ export const productHeroPhotos = [
   { src: '/images/product_hero/product_hero_05.webp', alt: 'Close-up of a thick white net with evenly spaced square openings', position: 'center' },
 ];
 
-function filterHref(value) {
-  if (value === 'Hockey') return '/products?filter=Hockey';
-  return categoryPathFor(value);
-}
-
-export default function ClientProductsPage({ products, breadcrumbItems, activeFilter = 'All' }) {
+export default function ClientProductsPage({ products, breadcrumbItems, title = 'Sports nets', activeFilter = 'All', children }) {
+  preloadHeroImage(productHeroPhotos[0]);
   const filteredProducts =
     activeFilter === 'All'
       ? products
@@ -27,7 +24,7 @@ export default function ClientProductsPage({ products, breadcrumbItems, activeFi
   return (
     <>
       <PageHero
-        title="Sports nets"
+        title={title}
         description="Cricket practice nets, goal nets and custom barriers. Find the right material and mesh for your ground, court or rooftop."
         photos={productHeroPhotos}
         breadcrumbItems={breadcrumbItems}
@@ -37,7 +34,7 @@ export default function ClientProductsPage({ products, breadcrumbItems, activeFi
             <li key={opt}>
               <Link
                 scroll={false}
-                href={filterHref(opt)}
+                href={categoryPathFor(opt)}
                 className={`${styles.filterPill} ${opt === activeFilter ? styles.filterActive : ''}`}
                 aria-current={opt === activeFilter ? 'page' : undefined}
               >
@@ -48,16 +45,18 @@ export default function ClientProductsPage({ products, breadcrumbItems, activeFi
         </ul>
       </PageHero>
 
-      <section className="section-pad" style={{ paddingBottom: 0 }} aria-labelledby="catalog-intro-heading">
-        <div className="container">
-          {/* TODO(owner): confirm volleyball before adding it to this list. */}
-          <h2 id="catalog-intro-heading" className="heading-md">Standard sizes and custom sizes</h2>
-          <p className="body-md" style={{ maxWidth: '68ch', marginTop: '12px' }}>
-            Manufactured in Sialkot. This catalog lists cricket, football, futsal, badminton and hockey nets.
-            Quotes depend on size, material and structure. <Link href="/guides/cricket-net-price-pakistan">See how pricing works</Link> or ask for a <Link href="/products/custom">custom size</Link>.
-          </p>
-        </div>
-      </section>
+      {activeFilter === 'All' && (
+        <section className="section-pad" style={{ paddingBottom: 0 }} aria-labelledby="catalog-intro-heading">
+          <div className="container">
+            {/* TODO(owner): confirm volleyball before adding it to this list. */}
+            <h2 id="catalog-intro-heading" className="heading-md">Standard sizes and custom sizes</h2>
+            <p className="body-md" style={{ maxWidth: '68ch', marginTop: '12px' }}>
+              Manufactured in Sialkot. This catalog lists cricket, football, futsal, badminton and hockey nets.
+              Quotes depend on size, material and structure. <Link href="/guides/cricket-net-price-pakistan">See how pricing works</Link> or ask for a <Link href="/products/custom">custom size</Link>.
+            </p>
+          </div>
+        </section>
+      )}
 
       <section className={`section-pad ${styles.productsSection}`} aria-label="Products list">
         <div className="container">
@@ -83,7 +82,7 @@ export default function ClientProductsPage({ products, breadcrumbItems, activeFi
                         }
                         fill
                         className={styles.productImage}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"
+                        sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, (max-width: 1359px) 33vw, 403px"
                       />
                     ) : (
                       <div className={styles.placeholderVisual}>
@@ -126,6 +125,7 @@ export default function ClientProductsPage({ products, breadcrumbItems, activeFi
           </div>
         </div>
       </section>
+      {children}
     </>
   );
 }

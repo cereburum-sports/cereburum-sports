@@ -5,7 +5,8 @@ import { products, getProductById, productPageTitle } from '@/data/products';
 import { catalogPages, getCatalogPage } from '@/data/catalogPages';
 import { categoryPathFor } from '@/lib/productRoutes';
 import { productHeadline, productSections, projectsForProduct } from '@/lib/productCopy';
-import EditorialPage, { editorialMetadata } from '@/components/EditorialPage';
+import { editorialMetadata } from '@/components/EditorialPage';
+import ProductCategoryPage from '../ProductCategoryPage';
 import PriceNote from '@/components/PriceNote';
 import SpecComparison from './SpecComparison';
 import ProductImageGallery from './ProductImageGallery';
@@ -92,19 +93,7 @@ function getRelatedProducts(product, limit = 3) {
 export default async function ProductDetailPage({ params }) {
   const { id } = await params;
   const catalog = getCatalogPage(id);
-  if (catalog) {
-    return (
-      <EditorialPage
-        page={catalog}
-        breadcrumbs={[
-          { name: 'Home', href: '/' },
-          { name: 'Products', href: '/products' },
-          { name: catalog.h1, href: `/products/${catalog.slug}` },
-        ]}
-        catalogProducts={products.filter((item) => item.filterGroup === catalog.filterGroup)}
-      />
-    );
-  }
+  if (catalog) return <ProductCategoryPage category={catalog} />;
   const product = getProductById(id);
 
   if (!product) {

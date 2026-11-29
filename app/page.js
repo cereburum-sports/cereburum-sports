@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import HeroPhotos from '@/components/HeroPhotos';
+import FaqDetails from '@/components/FaqDetails';
 import Testimonials from '@/components/Testimonials';
 import { absoluteUrl } from '@/lib/siteUrl';
 import { preloadHeroImage } from '@/lib/heroImage';
@@ -381,24 +382,7 @@ export default function HomePage() {
             <p>Have a question about your site? Send us your location and dimensions.</p>
             <Link href="/contact" className="btn btn-outline">Contact our team</Link>
           </header>
-          <div className={styles.faqItems}>
-            {homeFaqs.map((faq, index) => (
-              <details key={faq.id} className={styles.faqItem} open={index === 0}>
-                <summary>
-                  <span>{faq.q}</span>
-                  <span className={styles.faqToggle} aria-hidden="true" />
-                </summary>
-                <div className={styles.faqAnswer}>
-                  <p>{faq.a}</p>
-                  {faq.links?.length ? (
-                    <ul className={styles.resourceLinks} role="list">
-                      {faq.links.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}
-                    </ul>
-                  ) : null}
-                </div>
-              </details>
-            ))}
-          </div>
+          <FaqDetails faqs={homeFaqs} linkListClassName={styles.resourceLinks} />
         </div>
       </section>
       <Testimonials />

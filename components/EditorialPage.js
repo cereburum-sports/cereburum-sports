@@ -1,7 +1,7 @@
 import { products } from '@/data/products';
 import { absoluteUrl } from '@/lib/siteUrl';
 import { buyerGraph } from '@/lib/buyerSchema';
-import BuyerArticle, { CatalogList } from '@/components/BuyerArticle';
+import BuyerArticle from '@/components/BuyerArticle';
 import styles from '@/components/buyer.module.css';
 
 function specValue(product, label) {
@@ -65,7 +65,7 @@ export function editorialMetadata(page, path) {
   };
 }
 
-export default function EditorialPage({ page, breadcrumbs, catalogProducts }) {
+export default function EditorialPage({ page, breadcrumbs }) {
   const url = absoluteUrl(breadcrumbs[breadcrumbs.length - 1].href);
   const jsonLd = buyerGraph({
     url,
@@ -89,12 +89,6 @@ export default function EditorialPage({ page, breadcrumbs, catalogProducts }) {
         priceRows={page.priceRows}
       >
         {page.showGradeTable ? <GradeTable /> : null}
-        {catalogProducts?.length ? (
-          <section className={styles.catalogWrap} aria-label="Products">
-            <h2>Grades in this range</h2>
-            <CatalogList products={catalogProducts} />
-          </section>
-        ) : null}
       </BuyerArticle>
     </>
   );
