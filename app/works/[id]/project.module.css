@@ -135,6 +135,29 @@
   margin-top: 2rem;
 }
 
+.mediaCard {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+
+.compactGrid .mediaCard,
+.pairGrid .mediaCard {
+  margin-bottom: 0;
+}
+
+.watchLink {
+  display: inline-block;
+  margin-top: 0.45rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.watchLink:hover {
+  color: var(--sand-light);
+}
+
 .compactGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -188,8 +211,6 @@
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--line);
-  break-inside: avoid;
-  margin-bottom: 1.5rem;
   cursor: pointer;
   background: var(--surface-1);
 }

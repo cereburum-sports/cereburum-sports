@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import GalleryImage from '@/components/GalleryImage';
 import GalleryVideo from '@/components/GalleryVideo';
 import styles from './project.module.css';
@@ -101,9 +102,12 @@ export default function ClientGallery({ media, projectTitle, compact = false, pa
           pair ? styles.pairGrid : compact ? styles.compactGrid : styles.galleryGrid
         }
       >
-        {media.map((item, idx) => (
+        {media.map((item, idx) => {
+          const watchPath = item.type === 'video' ? item.watchPath : null;
+          const watchTitle = item.watchTitle || item.alt || 'this video';
+          return (
+          <div key={idx} className={styles.mediaCard}>
           <div 
-            key={idx} 
             className={`${styles.mediaWrapper} ${pair ? styles.mediaWrapperPair : ''}`}
             onClick={() => openLightbox(idx)}
             role="button"
@@ -140,7 +144,18 @@ export default function ClientGallery({ media, projectTitle, compact = false, pa
               />
             ) : null}
           </div>
-        ))}
+          {watchPath ? (
+            <Link
+              href={watchPath}
+              className={styles.watchLink}
+              onClick={(event) => event.stopPropagation()}
+            >
+              Watch video: {watchTitle}
+            </Link>
+          ) : null}
+          </div>
+          );
+        })}
       </div>
 
       {lightboxOpen && (
