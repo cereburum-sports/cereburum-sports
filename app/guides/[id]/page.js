@@ -23,6 +23,8 @@ import { howtoStepName } from '@/lib/howtoStepName';
 import { buyerGuides, getBuyerGuide } from '@/data/buyerGuides';
 import { guideNotes } from '@/data/guideNotes';
 import EditorialPage, { editorialMetadata } from '@/components/EditorialPage';
+import WatchLinks from '@/components/WatchLinks';
+import { getWatchVideosForPath, withWatchLinks } from '@/data/watchVideos';
 import styles from './guide.module.css';
 
 export async function generateStaticParams() {
@@ -111,7 +113,7 @@ function FactCard({ title, items, images }) {
       ) : null}
       {hasImages ? (
         <div className={styles.factMedia}>
-          <ClientGallery media={toGuideMedia(images)} projectTitle={title} compact />
+          <ClientGallery media={withWatchLinks(toGuideMedia(images))} projectTitle={title} compact />
         </div>
       ) : null}
     </section>
@@ -305,9 +307,11 @@ export default async function GuidePage({ params }) {
           {gallery.length > 0 ? (
             <section id="guide-gallery" className={styles.block} aria-label="Gallery">
               <h2 className={`heading-md ${styles.blockTitle}`}>Gallery</h2>
-              <ClientGallery media={gallery} projectTitle={guide.title} unoptimized />
+              <ClientGallery media={withWatchLinks(gallery)} projectTitle={guide.title} unoptimized />
             </section>
           ) : null}
+
+          <WatchLinks videos={getWatchVideosForPath(`/guides/${guide.id}`)} heading="Guide videos" />
 
           {showBuild ? (
             <section
@@ -330,7 +334,7 @@ export default async function GuidePage({ params }) {
                   {guide.materials.images?.length ? (
                     <div className={styles.materialImages}>
                       <ClientGallery
-                        media={toGuideMedia(guide.materials.images)}
+                        media={withWatchLinks(toGuideMedia(guide.materials.images))}
                         projectTitle="Materials"
                         pair
                         unoptimized
@@ -347,7 +351,7 @@ export default async function GuidePage({ params }) {
                   {installImages.length ? (
                     <div className={styles.installMedia}>
                       <ClientGallery
-                        media={toGuideMedia(installImages)}
+                        media={withWatchLinks(toGuideMedia(installImages))}
                         projectTitle="Installation"
                         compact
                         unoptimized

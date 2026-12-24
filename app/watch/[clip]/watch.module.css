@@ -17,7 +17,10 @@
   margin-block: 1rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: #000;
+  background-color: #111;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
 }
 
 .description {
