@@ -1,8 +1,13 @@
 import { projects } from '@/data/projects';
 import { getGuideCover, guides } from '@/data/guides';
+import { optimizedPosters } from '@/data/optimizedPosters';
+import { videoDurations } from '@/data/videoDurations';
+import { watchDescriptionOverrides } from '@/data/watchDescriptionOverrides';
+import { watchTitleOverrides } from '@/data/watchTitleOverrides';
 
 const BRAND_SUFFIX = /\s*\|\s*Cereburum Sports\s*$/i;
 const GENERIC_GUIDE_TITLE = /(?:construction|installation|demonstration) video(?:\s+\d+)?$/i;
+const WATCH_TITLE_MAX = 46;
 
 // These poster files are missing on the media host. Frames were exported from
 // the matching MP4s and are served from this site instead.
@@ -68,9 +73,29 @@ function posterFileName(poster) {
   }
 }
 
+function posterPathname(poster) {
+  if (!poster) return '';
+  try {
+    return new URL(poster, 'https://local.invalid').pathname;
+  } catch {
+    return String(poster);
+  }
+}
+
 function resolvePoster(poster, cover) {
   const fallback = LOCAL_POSTER_FALLBACKS[posterFileName(poster)];
-  return fallback || poster || cover;
+  const original = fallback || poster || cover;
+  return optimizedPosters[posterPathname(original)] || original;
+}
+
+function shortenWatchTitle(title, slug) {
+  if (watchTitleOverrides[slug]) return watchTitleOverrides[slug];
+  let value = String(title || '')
+    .replace(/\s+—\s+How to .+$/i, '')
+    .replace(/^Football goal gallery \d+ - /i, '')
+    .trim();
+  if (value.length <= WATCH_TITLE_MAX) return value;
+  return watchTitleOverrides[slug] || value;
 }
 
 const byUrl = new Map();
@@ -97,24 +122,27 @@ for (const source of sources) {
       if (!pilot && GENERIC_GUIDE_TITLE.test(title) && source.title && !title.includes(source.title)) {
         title = `${title} — ${source.title}`;
       }
+      title = shortenWatchTitle(title, slug);
 
       const rawDescription = pilot
         ? 'See the floodlit cricket practice enclosure at the three-ground sports complex in Sahiwal, which uses Parachute 24 netting.'
         : item.alt || 'Video from ' + source.title;
-      const description = tidyWatchText(rawDescription);
+      const description = watchDescriptionOverrides[slug] || tidyWatchText(rawDescription);
       const poster = resolvePoster(item.poster, source.cover);
       if (!poster) throw new Error('Missing watch thumbnail: ' + file);
+      const fallbackPoster = resolvePoster(source.cover, poster);
 
       entry = {
         slug,
         path: '/watch/' + slug,
         title,
         description,
+        duration: videoDurations[slug],
         source: { path: source.path, title: source.title, index: source.index },
         video: {
           ...item,
           poster,
-          fallbackPoster: source.cover || poster,
+          fallbackPoster: fallbackPoster || poster,
         },
       };
       byUrl.set(item.url, entry);
@@ -125,12 +153,6 @@ for (const source of sources) {
 export const watchVideos = [...byUrl.values()];
 
 const watchByUrl = new Map(watchVideos.map((entry) => [entry.video.url, entry]));
-const watchByPath = new Map();
-for (const entry of watchVideos) {
-  const list = watchByPath.get(entry.source.path) ?? [];
-  list.push(entry);
-  watchByPath.set(entry.source.path, list);
-}
 
 export function getWatchVideoBySlug(slug) {
   return watchVideos.find((entry) => entry.slug === slug);
@@ -140,13 +162,12 @@ export function getWatchVideoByUrl(url) {
   return watchByUrl.get(url);
 }
 
-export function getWatchVideosForPath(path) {
-  return watchByPath.get(path) ?? [];
-}
-
 export function withWatchLinks(media) {
+  const linked = new Set();
   return (media ?? []).map((item) => {
     const watch = getWatchVideoByUrl(item.url);
-    return watch ? { ...item, watchPath: watch.path, watchTitle: watch.title } : item;
+    if (!watch || linked.has(watch.path)) return item;
+    linked.add(watch.path);
+    return { ...item, watchPath: watch.path, watchTitle: watch.title };
   });
 }

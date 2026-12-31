@@ -10,8 +10,7 @@ import ClientGallery from './ClientGallery';
 import { locationForCity } from '@/data/locations';
 import { getProductById } from '@/data/products';
 import { projectUsesProduct } from '@/lib/productCopy';
-import WatchLinks from '@/components/WatchLinks';
-import { getWatchVideosForPath, withWatchLinks } from '@/data/watchVideos';
+import { withWatchLinks } from '@/data/watchVideos';
 
 export async function generateStaticParams() {
   return projects.map((project) => ({
@@ -203,7 +202,6 @@ export default async function ProjectPage({ params }) {
         <div className="container">
           <h2 className="heading-md" style={{ color: 'var(--text-primary)' }}>Project Gallery</h2>
           <ClientGallery media={withWatchLinks(project.media)} projectTitle={project.title} />
-          <WatchLinks videos={getWatchVideosForPath(`/works/${project.id}`)} heading="Project videos" />
           <section className={styles.nettingPanel} aria-labelledby="netting-used-heading">
             <div>
               <h2 id="netting-used-heading">Netting used</h2>

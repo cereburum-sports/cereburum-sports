@@ -23,8 +23,7 @@ import { howtoStepName } from '@/lib/howtoStepName';
 import { buyerGuides, getBuyerGuide } from '@/data/buyerGuides';
 import { guideNotes } from '@/data/guideNotes';
 import EditorialPage, { editorialMetadata } from '@/components/EditorialPage';
-import WatchLinks from '@/components/WatchLinks';
-import { getWatchVideosForPath, withWatchLinks } from '@/data/watchVideos';
+import { withWatchLinks } from '@/data/watchVideos';
 import styles from './guide.module.css';
 
 export async function generateStaticParams() {
@@ -310,8 +309,6 @@ export default async function GuidePage({ params }) {
               <ClientGallery media={withWatchLinks(gallery)} projectTitle={guide.title} unoptimized />
             </section>
           ) : null}
-
-          <WatchLinks videos={getWatchVideosForPath(`/guides/${guide.id}`)} heading="Guide videos" />
 
           {showBuild ? (
             <section
