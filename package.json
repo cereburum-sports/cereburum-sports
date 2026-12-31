@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/check-og-images.mjs",
+    "check:og-images": "node scripts/check-og-images.mjs",
     "start": "next start",
     "upload:guides-r2": "node --env-file=.env scripts/upload-guides-to-r2.mjs",
     "upload:products-r2": "node --env-file=.env scripts/upload-products-to-r2.mjs",
