@@ -2,7 +2,8 @@ import { projects } from '@/data/projects';
 import RelatedCards from '@/components/RelatedCards';
 import { products } from '@/data/products';
 import { locations } from '@/data/locations';
-import { absoluteUrl, absoluteMediaUrl } from '@/lib/siteUrl';
+import { absoluteUrl } from '@/lib/siteUrl';
+import { absoluteOgImageUrl } from '@/lib/ogImage';
 import { buyerGraph } from '@/lib/buyerSchema';
 import BuyerArticle from '@/components/BuyerArticle';
 import styles from '@/components/buyer.module.css';
@@ -90,13 +91,13 @@ function GradeTable() {
 function editorialOgImage(page, path) {
   const hero = editorialHeroes[page.slug];
   if (hero?.src) {
-    return { url: absoluteMediaUrl(hero.src), alt: hero.alt || page.title };
+    return { url: absoluteOgImageUrl(hero.src), alt: hero.alt || page.title };
   }
 
   if (page.filterGroup) {
     const product = products.find((item) => item.filterGroup === page.filterGroup && item.image);
     if (product?.image) {
-      return { url: absoluteMediaUrl(product.image), alt: product.imageAlt || page.title };
+      return { url: absoluteOgImageUrl(product.image), alt: product.imageAlt || page.title };
     }
   }
 
@@ -107,14 +108,14 @@ function editorialOgImage(page, path) {
       .find((item) => item?.coverImage);
     if (project?.coverImage) {
       return {
-        url: absoluteMediaUrl(project.coverImage),
+        url: absoluteOgImageUrl(project.coverImage),
         alt: project.coverImageAlt || `${page.title} - Cereburum Sports`,
       };
     }
   }
 
   return {
-    url: absoluteMediaUrl('/images/home/1.jpg'),
+    url: absoluteOgImageUrl('/images/home/1.jpg'),
     alt: 'Cereburum Sports sports netting manufactured in Sialkot',
   };
 }
