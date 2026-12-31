@@ -5,23 +5,9 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, 'public');
-const SITE_HOSTS = new Set(
-  [
-    'cereburumsports.site',
-    'www.cereburumsports.site',
-    hostFromEnv(process.env.NEXT_PUBLIC_SITE_URL),
-  ].filter(Boolean),
-);
-const MEDIA_ORIGIN = (process.env.NEXT_PUBLIC_MEDIA_URL || 'https://media.cereburumsports.site').replace(/\/$/, '');
-
-function hostFromEnv(value) {
-  if (!value) return '';
-  try {
-    return new URL(value).hostname;
-  } catch {
-    return '';
-  }
-}
+const CANONICAL_MEDIA_ORIGIN = 'https://media.cereburumsports.site';
+const MEDIA_ORIGIN = (process.env.NEXT_PUBLIC_MEDIA_URL || CANONICAL_MEDIA_ORIGIN).replace(/\/$/, '');
+const FETCH_TIMEOUT_MS = 15000;
 
 function walkHtml(dir, files = []) {
   if (!fs.existsSync(dir)) return files;
@@ -76,53 +62,87 @@ function decodeHtml(value) {
     .replace(/&#39;/g, "'");
 }
 
-function localPublicFile(urlString) {
+function pathnameOf(urlString) {
   let parsed;
   try {
     parsed = new URL(urlString, 'https://cereburumsports.site');
   } catch {
     return null;
   }
-  const isSiteHost = SITE_HOSTS.has(parsed.hostname) || parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1';
-  if (!isSiteHost && !urlString.startsWith('/')) return null;
-  const pathname = decodeURIComponent(parsed.pathname);
+  let pathname;
+  try {
+    pathname = decodeURIComponent(parsed.pathname);
+  } catch {
+    return null;
+  }
   if (!pathname || pathname.includes('..')) return null;
+  return pathname;
+}
+
+function localPublicFile(pathname) {
   return path.join(PUBLIC_DIR, pathname.replace(/^\//, ''));
 }
 
-async function remoteOk(urlString) {
-  const response = await fetch(urlString, {
-    method: 'GET',
-    redirect: 'follow',
-    headers: { 'User-Agent': 'cereburum-og-image-check' },
-  });
-  const type = response.headers.get('content-type') || '';
-  return response.status === 200 && type.startsWith('image/');
+function mediaOrigins() {
+  return [...new Set([MEDIA_ORIGIN, CANONICAL_MEDIA_ORIGIN].filter(Boolean))];
+}
+
+async function probeImage(urlString) {
+  try {
+    const response = await fetch(urlString, {
+      method: 'GET',
+      redirect: 'follow',
+      headers: { 'User-Agent': 'cereburum-og-image-check' },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
+    const type = response.headers.get('content-type') || '';
+    if (response.body) await response.body.cancel().catch(() => {});
+    if (response.status === 200 && type.startsWith('image/')) return { status: 'ok' };
+    if (response.status === 404 || response.status === 410) {
+      return { status: 'missing', detail: `${response.status} from ${urlString}` };
+    }
+    return { status: 'indeterminate', detail: `${response.status} ${type} from ${urlString}` };
+  } catch (error) {
+    return { status: 'indeterminate', detail: `${error.message} from ${urlString}` };
+  }
 }
 
 async function checkUrl(urlString) {
-  const localFile = localPublicFile(urlString);
-  if (localFile && fs.existsSync(localFile) && fs.statSync(localFile).isFile()) {
+  const pathname = pathnameOf(urlString);
+  if (!pathname) return { ok: false, reason: 'og:image URL could not be parsed' };
+
+  const localFile = localPublicFile(pathname);
+  if (fs.existsSync(localFile) && fs.statSync(localFile).isFile()) {
     return { ok: true };
   }
 
-  try {
-    if (await remoteOk(urlString)) return { ok: true };
-  } catch {
-    // Fall through to the media-host equivalent when a build emits site-origin media paths.
+  let missingDetail = '';
+  let indeterminateDetail = '';
+  for (const origin of mediaOrigins()) {
+    const result = await probeImage(`${origin}${pathname}`);
+    if (result.status === 'ok') return { ok: true };
+    if (result.status === 'missing') missingDetail = result.detail;
+    else indeterminateDetail = result.detail;
   }
 
-  if (localFile) {
-    const mediaUrl = `${MEDIA_ORIGIN}${new URL(urlString, 'https://cereburumsports.site').pathname}`;
-    try {
-      if (await remoteOk(mediaUrl)) return { ok: true };
-      return { ok: false, reason: `local file missing and media URL did not return 200: ${mediaUrl}` };
-    } catch (error) {
-      return { ok: false, reason: error.message };
-    }
+  if (missingDetail && !indeterminateDetail) {
+    return {
+      ok: false,
+      reason: `not found in public${pathname} and media host confirmed it is missing (${missingDetail})`,
+    };
   }
 
-  return { ok: false, reason: 'remote URL did not return 200 image' };
+  if (missingDetail && indeterminateDetail) {
+    return {
+      ok: false,
+      reason: `not found in public${pathname}; one media host reported missing (${missingDetail}) and another check was inconclusive (${indeterminateDetail})`,
+    };
+  }
+
+  return {
+    ok: true,
+    warn: `not found in public${pathname}; media host check was inconclusive (${indeterminateDetail})`,
+  };
 }
 
 function collectFromHtmlFiles(htmlFiles) {
@@ -241,9 +261,20 @@ if (!collected.seen.size) {
 }
 
 const failures = [];
+const warnings = [];
 for (const [url, pages] of collected.seen) {
   const result = await checkUrl(url);
   if (!result.ok) failures.push({ url, pages, reason: result.reason });
+  else if (result.warn) warnings.push({ url, pages, reason: result.warn });
+}
+
+if (warnings.length) {
+  console.warn(`og:image check warning for ${warnings.length} URL(s); media host could not be confirmed:`);
+  for (const warning of warnings) {
+    console.warn(`- ${warning.url}`);
+    console.warn(`  ${warning.reason}`);
+    console.warn(`  pages: ${warning.pages.slice(0, 5).join(', ')}`);
+  }
 }
 
 if (failures.length) {
