@@ -1,7 +1,8 @@
 import { projects } from '@/data/projects';
 import RelatedCards from '@/components/RelatedCards';
 import { products } from '@/data/products';
-import { absoluteUrl } from '@/lib/siteUrl';
+import { locations } from '@/data/locations';
+import { absoluteUrl, absoluteMediaUrl } from '@/lib/siteUrl';
 import { buyerGraph } from '@/lib/buyerSchema';
 import BuyerArticle from '@/components/BuyerArticle';
 import styles from '@/components/buyer.module.css';
@@ -86,9 +87,42 @@ function GradeTable() {
   );
 }
 
+function editorialOgImage(page, path) {
+  const hero = editorialHeroes[page.slug];
+  if (hero?.src) {
+    return { url: absoluteMediaUrl(hero.src), alt: hero.alt || page.title };
+  }
+
+  if (page.filterGroup) {
+    const product = products.find((item) => item.filterGroup === page.filterGroup && item.image);
+    if (product?.image) {
+      return { url: absoluteMediaUrl(product.image), alt: product.imageAlt || page.title };
+    }
+  }
+
+  if (path.startsWith('/locations/')) {
+    const location = locations.find((item) => item.slug === page.slug);
+    const project = location?.projectIds
+      ?.map((id) => projects.find((item) => item.id === id))
+      .find((item) => item?.coverImage);
+    if (project?.coverImage) {
+      return {
+        url: absoluteMediaUrl(project.coverImage),
+        alt: project.coverImageAlt || `${page.title} - Cereburum Sports`,
+      };
+    }
+  }
+
+  return {
+    url: absoluteMediaUrl('/images/home/1.jpg'),
+    alt: 'Cereburum Sports sports netting manufactured in Sialkot',
+  };
+}
+
 export function editorialMetadata(page, path) {
   const url = absoluteUrl(path);
   const socialTitle = `${page.title} | Cereburum Sports`;
+  const image = editorialOgImage(page, path);
   return {
     title: page.title,
     description: page.description,
@@ -100,11 +134,13 @@ export function editorialMetadata(page, path) {
       siteName: 'Cereburum Sports',
       title: socialTitle,
       description: page.description,
+      images: [{ url: image.url, width: 1200, height: 630, alt: image.alt }],
     },
     twitter: {
       card: 'summary_large_image',
       title: socialTitle,
       description: page.description,
+      images: [image.url],
     },
   };
 }

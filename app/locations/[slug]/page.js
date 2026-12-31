@@ -22,6 +22,7 @@ export async function generateMetadata({ params }) {
   if (!location) return { title: 'Location Not Found' };
   return editorialMetadata(
     {
+      slug: location.slug,
       title: `Cricket Net Installation in ${location.city}`,
       h1: `Cricket and sports net installation in ${location.city}`,
       description: `Cricket and sports net installation in ${location.city}. Nets are manufactured in Sialkot by Cereburum Sports and installed where it is practical.`,
